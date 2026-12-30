@@ -1,0 +1,31 @@
+[package]
+name = "tillroll"
+description = "Draw receipts with correct Arabic and turn them into ESC/POS or Star print jobs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+readme = "README.md"
+keywords = ["receipt", "escpos", "arabic", "thermal", "printer"]
+categories = ["rendering", "hardware-support"]
+
+[features]
+default = []
+# Cairo Regular and Bold (Latin and Arabic, SIL Open Font License), about 180 KB.
+cairo = []
+# Raw TCP printing (port 9100). Standard library only.
+network = []
+
+[dependencies]
+# No system fonts: the output depends only on the fonts it is given.
+cosmic-text = { version = "0.19", default-features = false, features = ["std", "swash"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
+qrcode = { version = "0.14", default-features = false }
+thiserror = "2"
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[package.metadata.docs.rs]
+all-features = true

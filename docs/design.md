@@ -1,0 +1,105 @@
+# Design of tillroll
+
+**Status**: in progress. Nothing is published until it has printed on real printers.
+
+## Where the work stands
+
+- **Rust crates** (`crates/tillroll-usb`, `crates/tillroll`): written and tested.
+- **Flutter plugin** (`flutter/`): written, with Dart tests.
+- **Example app** (`flutter/example/`): run on a Mac, an iPhone simulator and an Android emulator. All three drew the Arabic receipt and sent identical bytes to a stand in network printer. `test_driver/app_test.dart` repeats this check.
+- **Not done**: any real printer test, a print over Bluetooth, a run on a real iPhone, Windows and Linux app builds, and signed ready built files.
+
+## Summary
+
+`tillroll` prints receipts over USB, network and Bluetooth, and draws them with correct Arabic. It has two Rust crates and a Flutter plugin on top.
+
+Many Flutter packages reach desktop USB printers through the system print queue, which needs the printer installed first. Writing straight to the USB printer is the gap this package fills.
+
+## Requirements
+
+- As a Flutter developer, I want to print to a USB receipt printer without asking the shop to install it first.
+- As a Flutter developer, I want one package for USB, network and Bluetooth printers, so that I do not combine three.
+- As a developer in an Arabic market, I want names, prices and mixed text to print correctly.
+
+**Acceptance criteria**:
+
+- **AC-1**: `list` returns the USB printers connected now, and never fails because one source could not be read.
+- **AC-2**: A saved printer id still finds its printer after a replug or restart.
+- **AC-3**: Every failed print returns one clear reason. The package never sends a job again by itself.
+- **AC-4**: Arabic, English and mixed lines print joined, in the right order and inside the paper, at 384 and 576 dots.
+- **AC-5**: The same receipt, paper and fonts give the same bytes on every platform.
+- **AC-6**: The code is not tied to any one app, and has no private dependency.
+- **AC-7**: A new Flutter app can list printers and print an Arabic test receipt by following only the README, with no Rust installed.
+- **AC-8**: Every platform and connection marked as supported has printed on at least one real printer.
+- **AC-9**: A network job reaches a printer at a given address. Only connecting is tried again, never the data.
+- **AC-10**: A Bluetooth job goes only to the printer that was asked for, even when another one is still connected.
+
+## Main choices
+
+| Topic | Choice | Why |
+| --- | --- | --- |
+| Shape | Two Rust crates and a Flutter plugin | Each part is useful alone, and Flutter developers can use all of it. |
+| Licence | MIT or Apache 2.0, at the user's choice | The usual Rust pair. |
+| Arabic | Draw text as an image | Printers' built in Arabic varies by model. |
+| Fonts | The app supplies them. Cairo is an optional feature of the Rust crate, and the Flutter plugin turns it on. | Keeps the crate small by default. |
+| Rust in Flutter | A build hook (`flutter/hook/build.dart`) | It works on every platform with no podspec. |
+| iOS | Network and Bluetooth, no USB | iOS has no general USB access for apps. |
+| Network | An optional `network` feature of `tillroll` | It is small and needs only the standard library. |
+| Bluetooth on Android | Our own Kotlin code | It can also connect to cheap portable printers that refuse a secure link. |
+| Bluetooth on iOS, macOS and Windows | `print_bluetooth_thermal` underneath | It already works there. Our own code can follow later. |
+| Finding network printers | Not in the first version | The app gives the address. |
+
+## Data
+
+The package stores nothing. The app saves the printer id as text.
+
+| Type | Fields | Rules |
+| --- | --- | --- |
+| `UsbPrinter` | `id`, `name`, `needs_permission` | A snapshot, never kept open |
+| `PrinterId` | platform, kind, vendor id, product id, serial, path hint | Text form starts with `usb1`. A later format gets a new tag. |
+| `BluetoothPrinter` | `address`, `name` | Paired devices that look like printers. On iOS the address is an id made by that device, so it cannot be shared between devices. |
+| `Paper` | width in dots, direction, default font | Width is limited to 64 to 4096 |
+| `Receipt` | an ordered list of blocks | Text, Row (label and value), Rule, Gap, Box, Image, QR |
+| `Bitmap` | width, rows, bytes | One bit per dot, 1 is black, leftmost dot is the high bit |
+
+## Platform support planned for the first release
+
+| Platform | USB printer class | USB serial | Network | Bluetooth | Needs |
+| --- | --- | --- | --- | --- | --- |
+| Windows | direct | COM port | yes | through the other plugin | Nothing for printer class. Vendor specific models still need their driver and then use the print queue. |
+| macOS | direct | yes | yes | through the other plugin | USB, network and Bluetooth entitlements if the app is sandboxed, and a Bluetooth usage message |
+| Linux | direct | yes | yes | no | For USB, the `lp` or `dialout` group, or a udev rule |
+| Android | direct over OTG | yes | yes | Classic, own code | The USB prompt, the `BLUETOOTH_CONNECT` permission, and pairing in the system settings first |
+| iOS | no | no | yes | through the other plugin | Usage messages for the local network and Bluetooth |
+
+A row counts as supported only after a real print (AC-8).
+
+## Rules the code keeps
+
+1. The package sends the bytes it is given, unchanged.
+2. A failed job is never repeated by the package. Part of it may already be on paper, and the caller decides.
+3. Drawing uses only the fonts it is given, never system fonts, so output is the same everywhere.
+4. The rules for finding a printer are the same in Rust and Kotlin. One shared list of test cases checks both.
+5. No send ever blocks the screen. The plugin runs them all in the background.
+6. A network send keeps reading while it writes. Star printers send status back, and the job stalls before printing if nobody reads it.
+7. A network connection is tried up to 3 times. The data is written once.
+8. One Bluetooth link is open at a time. Before writing, its address is compared with the one asked for, and a different printer is disconnected first.
+
+One risk is kept on purpose: with two printers of the same model and no serial number, a replug can swap them. Strict mode refuses with `ambiguous` instead of guessing.
+
+## Security
+
+- It connects only to the printer address the app gives. There are no accounts, no saved data and no usage tracking.
+- Network printing is not encrypted and has no sign in, because port 9100 has neither.
+- Receipts can hold customer names, so errors and logs never include the content.
+- Images come from the app and may be damaged. Decoding has a size limit and returns an error instead of crashing.
+- When ready built files exist, they will be signed, and the build hook will check the signature before using them.
+
+## Before the first release
+
+1. Print on real printers and fill in a table of what was tested (AC-8).
+2. Let the build hook fetch signed, ready built files, so that app developers do not need Rust (AC-7).
+3. Build the example on Windows and Linux.
+4. Publish `tillroll-usb`, `tillroll` and then the plugin, in that order.
+
+Text sent as printer commands, barcodes, printer status, network search and Bluetooth on Linux are left out of the first version.

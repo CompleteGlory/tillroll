@@ -1,0 +1,11 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - lib/src/native/**
+    - build/**
+    - android/**
+    - windows/**
+  language:
+    strict-casts: true
+    strict-raw-types: true

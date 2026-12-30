@@ -1,0 +1,6 @@
+# flutter_rust_bridge_codegen generate (version 2.13.0, run in this folder)
+rust_input: crate::api
+rust_root: rust
+dart_output: lib/src/native
+dart_entrypoint_class_name: TillrollNative
+enable_lifetime: false

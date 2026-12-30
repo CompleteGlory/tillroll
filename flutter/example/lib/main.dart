@@ -1,0 +1,229 @@
+import 'dart:async';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:material_ui/material_ui.dart';
+import 'package:tillroll/tillroll.dart';
+
+void main() => runApp(const ExampleApp());
+
+class ExampleApp extends StatelessWidget {
+  const ExampleApp({super.key});
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    title: 'tillroll',
+    theme: ThemeData(colorSchemeSeed: Colors.teal),
+    home: const PrintPage(),
+  );
+}
+
+const _arabic = [
+  ReceiptText('مقهى النيل', size: 44, bold: true, align: ReceiptAlign.center),
+  ReceiptText('شارع النيل، القاهرة', size: 24, align: ReceiptAlign.center),
+  ReceiptRule(),
+  ReceiptBox('A 27'),
+  ReceiptRow('قهوة تركي × 2', '110.00'),
+  ReceiptText('سكر مظبوط', size: 24, indent: 24),
+  ReceiptRow('Iced Latte كبير', '85.00'),
+  ReceiptRule(),
+  ReceiptRow('الإجمالي', '195.00 ج.م', size: 36, bold: true),
+  ReceiptGap(12),
+  ReceiptQr('https://example.com/r/27'),
+  ReceiptText('شكراً لزيارتكم', align: ReceiptAlign.center),
+];
+
+const _english = [
+  ReceiptText('Nile Café', size: 44, bold: true, align: ReceiptAlign.center),
+  ReceiptText('Nile Street, Cairo', size: 24, align: ReceiptAlign.center),
+  ReceiptRule(),
+  ReceiptBox('A 27'),
+  ReceiptRow('Turkish coffee × 2', '110.00'),
+  ReceiptText('Medium sugar', size: 24, indent: 24),
+  ReceiptRow('Iced latte, large', '85.00'),
+  ReceiptRule(),
+  ReceiptRow('Total', 'EGP 195.00', size: 36, bold: true),
+  ReceiptGap(12),
+  ReceiptQr('https://example.com/r/27'),
+  ReceiptText('Thank you', align: ReceiptAlign.center),
+];
+
+/// What the page shows and does.
+class PrintModel extends ChangeNotifier {
+  bool arabic = true;
+  ReceiptImageData? receipt;
+  ui.Image? preview;
+  List<UsbPrinter> usb = const [];
+  List<BluetoothPrinter> bluetooth = const [];
+  String status = 'Ready';
+  bool busy = false;
+
+  Future<void> draw() => _run('Drawn', () async {
+    final drawn = await Tillroll.render(
+      arabic ? _arabic : _english,
+      paper: Paper.mm80(rightToLeft: arabic),
+    );
+    final image = Completer<ui.Image>();
+    ui.decodeImageFromPixels(
+      drawn.toRgba(),
+      drawn.width,
+      drawn.height,
+      ui.PixelFormat.rgba8888,
+      image.complete,
+    );
+    receipt = drawn;
+    preview = await image.future;
+  });
+
+  Future<void> choose({required bool arabic}) {
+    this.arabic = arabic;
+    return draw();
+  }
+
+  Future<void> findUsb() => _run('USB printers listed', () async {
+    usb = await Tillroll.listUsb();
+  });
+
+  Future<void> findBluetooth() => _run('Bluetooth printers listed', () async {
+    if (!await Tillroll.requestBluetoothPermission()) {
+      throw const TillrollException(TillrollReason.permission);
+    }
+    bluetooth = await Tillroll.listBluetooth();
+  });
+
+  Future<void> printUsb(UsbPrinter printer) => _print((job) async {
+    if (printer.needsPermission &&
+        !await Tillroll.requestUsbPermission(printer.id)) {
+      throw const TillrollException(TillrollReason.permission);
+    }
+    await Tillroll.sendUsb(printer.id, job);
+  });
+
+  Future<void> printBluetooth(BluetoothPrinter printer) =>
+      _print((job) => Tillroll.sendBluetooth(printer.address, job));
+
+  /// [address] is `host` or `host:port`.
+  Future<void> printNetwork(String address) => _print((job) {
+    final parts = address.trim().split(':');
+    final port = parts.length > 1 ? int.tryParse(parts[1]) : null;
+    return Tillroll.sendNetwork(parts.first, job, port: port ?? 9100);
+  });
+
+  Future<void> _print(Future<void> Function(Uint8List job) send) =>
+      _run('Sent to the printer', () async {
+        await send(await Tillroll.job(receipt!));
+      });
+
+  Future<void> _run(String done, Future<void> Function() work) async {
+    busy = true;
+    status = 'Working…';
+    notifyListeners();
+    try {
+      await work();
+      status = done;
+    } on TillrollException catch (e) {
+      status = 'Failed: ${e.reason.code}';
+    } finally {
+      busy = false;
+      notifyListeners();
+    }
+  }
+}
+
+class PrintPage extends StatefulWidget {
+  const PrintPage({super.key});
+
+  @override
+  State<PrintPage> createState() => _PrintPageState();
+}
+
+class _PrintPageState extends State<PrintPage> {
+  final _model = PrintModel();
+  final _host = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_model.draw());
+  }
+
+  @override
+  void dispose() {
+    _host.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: _model,
+    builder: (context, _) {
+      final ready = !_model.busy && _model.receipt != null;
+      return Scaffold(
+        appBar: AppBar(title: const Text('tillroll')),
+        body: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            Text(_model.status, key: const ValueKey('status')),
+            const SizedBox(height: 12),
+            SegmentedButton<bool>(
+              segments: const [
+                ButtonSegment(value: true, label: Text('العربية')),
+                ButtonSegment(value: false, label: Text('English')),
+              ],
+              selected: {_model.arabic},
+              onSelectionChanged: ready
+                  ? (choice) => _model.choose(arabic: choice.first)
+                  : null,
+            ),
+            const SizedBox(height: 12),
+            Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 288),
+                child: RawImage(image: _model.preview),
+              ),
+            ),
+            const Divider(height: 32),
+            TextField(
+              key: const ValueKey('host'),
+              controller: _host,
+              decoration: InputDecoration(
+                labelText: 'Network printer address',
+                suffixIcon: IconButton(
+                  key: const ValueKey('print network'),
+                  tooltip: 'Print',
+                  icon: const Icon(Icons.print),
+                  onPressed: ready
+                      ? () => _model.printNetwork(_host.text)
+                      : null,
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            OutlinedButton(
+              key: const ValueKey('find usb'),
+              onPressed: ready ? _model.findUsb : null,
+              child: const Text('Find USB printers'),
+            ),
+            for (final printer in _model.usb)
+              ListTile(
+                title: Text(printer.name),
+                trailing: const Icon(Icons.print),
+                onTap: ready ? () => _model.printUsb(printer) : null,
+              ),
+            OutlinedButton(
+              key: const ValueKey('find bluetooth'),
+              onPressed: ready ? _model.findBluetooth : null,
+              child: const Text('Find Bluetooth printers'),
+            ),
+            for (final printer in _model.bluetooth)
+              ListTile(
+                title: Text(printer.name),
+                trailing: const Icon(Icons.print),
+                onTap: ready ? () => _model.printBluetooth(printer) : null,
+              ),
+          ],
+        ),
+      );
+    },
+  );
+}

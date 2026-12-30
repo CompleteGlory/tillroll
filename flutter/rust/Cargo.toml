@@ -1,0 +1,20 @@
+# The Rust half of the Flutter plugin: binding code only.
+# Written out in full, not inherited: on pub.dev this folder stands alone.
+[package]
+name = "tillroll_flutter"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+tillroll = { version = "0.1.0", features = ["cairo", "network"] }
+tillroll-usb = "0.1.0"
+# The crate, the Dart package and the code generator must be one version.
+flutter_rust_bridge = "=2.13.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }

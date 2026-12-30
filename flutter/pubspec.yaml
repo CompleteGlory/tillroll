@@ -1,0 +1,41 @@
+name: tillroll
+description: >-
+  Print receipts from Flutter over USB, network and Bluetooth, with correct
+  Arabic. Writes straight to USB printers on Windows, macOS, Linux and Android.
+version: 0.1.0
+# Not published until it has printed on real printers.
+publish_to: none
+
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # The crate, these packages and the code generator must be one version.
+  flutter_rust_bridge: 2.13.0
+  flutter_rust_bridge_hooks: 2.13.0
+  # Bluetooth on iOS, macOS and Windows.
+  print_bluetooth_thermal: ^1.2.5
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+# Only Android has code of its own. The Rust half needs no entry here: the hook
+# in hook/build.dart adds it on every platform.
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: dev.tillroll
+        pluginClass: TillrollPlugin

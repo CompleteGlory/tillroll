@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = ["crates/tillroll-usb", "crates/tillroll", "flutter/rust"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+# Nothing is published until it has printed on real printers (docs/design.md, AC-8).
+publish = false
+
+# The Flutter plugin's Rust half asks for the published crates; inside this
+# repository it gets the local ones.
+[patch.crates-io]
+tillroll = { path = "crates/tillroll" }
+tillroll-usb = { path = "crates/tillroll-usb" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

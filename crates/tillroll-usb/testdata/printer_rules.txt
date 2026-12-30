@@ -1,0 +1,47 @@
+# The rules for saved printers, checked by both the Rust crate and the Android
+# plugin. Fields are separated by "|", list entries by a space.
+#
+# id|<string>|ok or bad
+id|usb1;android;printer;04b8;0202;J123;/dev/bus/usb/001/002|ok
+id|usb1;linux;serial;1a86;7523;;/dev/ttyUSB0|ok
+id|usb1;linux;printer;;;a%3Bb%25c;/dev/usb/lp0|ok
+id|usb2;android;printer;04b8;0202;J123;/x|bad
+id|usb1;android;scanner;04b8;0202;J123;/x|bad
+id|usb1;android;printer;zzzz;0202;J123;/x|bad
+id|usb1;android;printer;04b8;0202|bad
+id||bad
+#
+# find|<saved>|<connected now>|<index or ->|strict: <index, unplugged or ambiguous>
+# Exactly the saved one.
+find|usb1;t;printer;04b8;0202;A;/1|usb1;t;printer;04b8;0202;B;/2 usb1;t;printer;04b8;0202;A;/1|1|1
+# Moved to another port, known by its serial number.
+find|usb1;t;printer;04b8;0202;A;/1|usb1;t;printer;04b8;0202;B;/1 usb1;t;printer;04b8;0202;A;/9|1|1
+# Moved, no serial number, the only one of its model.
+find|usb1;t;printer;04b8;0202;;/1|usb1;t;printer;04b8;0202;;/9|0|0
+# Moved, no serial number, two of the model: a guess, so strict refuses.
+find|usb1;t;printer;04b8;0202;;/1|usb1;t;printer;04b8;0202;;/8 usb1;t;printer;04b8;0202;;/9|0|ambiguous
+# Another unit of the same model stands in, unless strict.
+find|usb1;t;printer;04b8;0202;A;/1|usb1;t;printer;04b8;0202;B;/1|0|unplugged
+# The serial number cannot be read now.
+find|usb1;t;printer;04b8;0202;A;/1|usb1;t;printer;04b8;0202;;/1|0|ambiguous
+# Printer and vendor kinds can be the same head; serial never is.
+find|usb1;t;vendor;04b8;0202;;/1|usb1;t;printer;04b8;0202;;/1|0|0
+find|usb1;t;serial;1a86;7523;;/1|usb1;t;printer;1a86;7523;;/1|-|unplugged
+# Nothing like it connected.
+find|usb1;t;printer;04b8;0202;A;/1||-|unplugged
+find|usb1;t;printer;04b8;0202;A;/1|usb1;t;printer;0519;0001;A;/1|-|unplugged
+# No ids saved: only the path is left to go by.
+find|usb1;t;printer;;;;/1|usb1;t;printer;04b8;0202;;/2 usb1;t;printer;0519;0001;;/1|1|ambiguous
+#
+# kind|<vendor id>|<number:alt:class:subclass:endpoints>|<kind number alt endpoint, or ->
+# Endpoints are <address><b or i> joined by ",": b is bulk, i is not.
+kind|04b8|0:0:07:01:01b,82b|printer 0 0 01
+kind|04b8|0:0:07:01:82b|-
+kind|04b8|0:0:07:01:01i|-
+kind|0483|0:0:ff:00:01b 1:0:07:01:02b|printer 1 0 02
+kind|0483|0:1:07:01:02b 0:0:07:01:01b|printer 0 0 01
+kind|0483|0:0:ff:00:01b|vendor 0 0 01
+kind|0483|0:0:ff:00:01b 1:0:08:06:02b|-
+kind|0483|0:0:ff:42:01b|-
+kind|18d1|0:0:ff:00:01b|-
+kind|1a86|0:0:07:01:01b|-

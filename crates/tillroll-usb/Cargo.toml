@@ -1,0 +1,39 @@
+[package]
+name = "tillroll-usb"
+description = "Find USB receipt printers and write to them on Windows, macOS and Linux"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+readme = "README.md"
+keywords = ["usb", "printer", "escpos", "receipt", "thermal"]
+categories = ["hardware-support"]
+
+[dependencies]
+thiserror = "2"
+
+# Linux + macOS: direct USB through nusb (pure Rust: usbfs on Linux, IOKit on
+# macOS; no libusb C build), and the
+# raw file paths (/dev/usb/lp*, ttys) through libc.
+[target.'cfg(any(target_os = "linux", target_os = "macos"))'.dependencies]
+libc = "0.2"
+nusb = "0.2.9"
+
+# Windows: the inbox usbprint.sys interface, COM ports and the spooler, all
+# through Win32 (no vendor driver needed).
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Devices_Communication",
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Devices_Properties",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Printing",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+] }
+
