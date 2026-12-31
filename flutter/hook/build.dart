@@ -1,8 +1,8 @@
 import 'package:code_assets/code_assets.dart';
 import 'package:flutter_rust_bridge_hooks/flutter_rust_bridge_hooks.dart';
 
-import 'prebuilt.dart';
-import 'prebuilt_files.dart';
+import 'package:tillroll/src/hook/prebuilt.dart';
+import 'package:tillroll/src/hook/prebuilt_files.dart';
 
 const _assetName = 'src/native/frb_generated.io.dart';
 

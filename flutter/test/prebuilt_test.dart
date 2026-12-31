@@ -5,8 +5,8 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks/hooks.dart';
 
-import '../hook/prebuilt.dart';
-import '../hook/prebuilt_files.dart';
+import 'package:tillroll/src/hook/prebuilt.dart';
+import 'package:tillroll/src/hook/prebuilt_files.dart';
 
 void main() {
   const target = 'aarch64-apple-darwin';

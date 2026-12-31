@@ -2,9 +2,9 @@
 
 import 'dart:io';
 
-import '../hook/prebuilt.dart';
+import 'package:tillroll/src/hook/prebuilt.dart';
 
-/// Writes hook/prebuilt_files.dart from a release's SHA256SUMS file:
+/// Writes lib/src/hook/prebuilt_files.dart from a release's SHA256SUMS file:
 ///
 ///     dart tool/pin_prebuilt.dart native-v0.1.0 path/to/SHA256SUMS
 void main(List<String> args) {
@@ -30,7 +30,7 @@ void main(List<String> args) {
     }
     entries.write("  '$target':\n      '$sha',\n");
   }
-  File('hook/prebuilt_files.dart').writeAsStringSync('''
+  File('lib/src/hook/prebuilt_files.dart').writeAsStringSync('''
 // Written by tool/pin_prebuilt.dart. Do not edit by hand.
 
 /// The GitHub release that holds the files.
