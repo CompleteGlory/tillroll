@@ -1,3 +1,4 @@
 ## 0.1.0
 
-Not released yet: USB, network and Bluetooth printing, and drawing receipts.
+First version: USB, network and Bluetooth printing, and drawing receipts with
+correct Arabic. Few real printers have been tried so far.

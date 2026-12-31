@@ -1,6 +1,6 @@
 # Design of tillroll
 
-**Status**: in progress. The Rust crates may be published early, marked as untested. The Flutter plugin waits until it has printed on real printers.
+**Status**: in progress. The first versions are published early and say that few real printers have been tried.
 
 ## Where the work stands
 
@@ -8,7 +8,7 @@
 - **Flutter plugin** (`flutter/`): written, with Dart tests.
 - **Example app** (`flutter/example/`): run on a Mac, an iPhone simulator and an Android emulator. All three drew the Arabic receipt and sent identical bytes to a stand in network printer. `test_driver/app_test.dart` repeats this check.
 - **Ready made files**: released as `native-v0.1.0` and pinned in the plugin. With Rust hidden, the example ran on a Mac and built for Android and iPhone. The Windows and Linux files have been built but never run.
-- **Not done**: any real printer test, a print over Bluetooth, a run on a real iPhone, and Windows and Linux app builds.
+- **Not done**: a recorded real printer test for each platform and connection (AC-8), a run on a real iPhone, and Windows and Linux app builds.
 
 ## Summary
 
@@ -96,10 +96,9 @@ One risk is kept on purpose: with two printers of the same model and no serial n
 - Images come from the app and may be damaged. Decoding has a size limit and returns an error instead of crashing.
 - The build hook downloads a ready made file over HTTPS and uses it only when its SHA-256 matches the one inside the plugin. A published plugin version cannot change, so its checksums cannot either. This does the job of a signature without a key to look after.
 
-## Before the plugin is released
+## Still to do
 
 1. Print on real printers and fill in a table of what was tested (AC-8).
 2. Build and run the example on Windows and Linux.
-3. Publish the plugin, after the two Rust crates it builds on.
 
 Text sent as printer commands, barcodes, printer status, network search and Bluetooth on Linux are left out of the first version.

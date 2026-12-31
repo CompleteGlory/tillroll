@@ -1,5 +1,8 @@
 # tillroll
 
+> **Early version.** Few real printers have been tried, and not every platform
+> and connection below. Test with your own printer before you rely on it.
+
 Print receipts from Flutter over USB, network and Bluetooth, with correct
 Arabic.
 

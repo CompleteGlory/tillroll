@@ -5,8 +5,6 @@ description: >-
 version: 0.1.0
 repository: https://github.com/CompleteGlory/tillroll/tree/main/flutter
 issue_tracker: https://github.com/CompleteGlory/tillroll/issues
-# Not published until it has printed on real printers.
-publish_to: none
 
 environment:
   sdk: ^3.12.0
