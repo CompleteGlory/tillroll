@@ -1,0 +1,74 @@
+# Builds the plugin's Rust half for every platform and puts the files in a
+# DRAFT release. A person checks the draft and publishes it; then
+# flutter/tool/pin_prebuilt.dart writes the checksums into the plugin.
+name: Ready made files
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, for example native-v0.1.0
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ inputs.tag }}
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: macos-15
+            targets: aarch64-apple-darwin x86_64-apple-darwin aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
+          - os: windows-2022
+            targets: x86_64-pc-windows-msvc aarch64-pc-windows-msvc
+          # The oldest Ubuntu on offer, so the files run on older systems too.
+          - os: ubuntu-22.04
+            targets: x86_64-unknown-linux-gnu armv7-linux-androideabi aarch64-linux-android x86_64-linux-android
+          - os: ubuntu-22.04-arm
+            targets: aarch64-unknown-linux-gnu
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build
+        run: |
+          export ANDROID_NDK_HOME="${ANDROID_NDK_LATEST_HOME:-}"
+          flutter/tool/build_prebuilt.sh dist ${{ matrix.targets }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: files-${{ matrix.os }}
+          path: dist/*
+          if-no-files-found: error
+
+  draft:
+    needs: build
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Make the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$TAG" =~ ^native-v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          cd dist
+          test "$(ls | wc -l)" -eq 12
+          sha256sum tillroll-* > SHA256SUMS
+          cat SHA256SUMS
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --draft --prerelease --title "Ready made files $TAG" \
+            --notes "Built from $GITHUB_SHA. The Flutter plugin downloads these files; you do not need them yourself." \
+            ./*

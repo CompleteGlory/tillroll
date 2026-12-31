@@ -39,8 +39,10 @@ Bluetooth on iOS, macOS and Windows uses
 ## Setup
 
 - **Flutter 3.44** or newer.
-- **Rust** must be installed with rustup to build your app (<https://rustup.rs>).
-  Flutter builds the Rust half by itself: no CocoaPods and no Gradle steps.
+- **No Rust, CocoaPods or Gradle steps.** The first build downloads the ready
+  made Rust half for your platform and checks it before use. See
+  [Building with Rust yourself](#building-with-rust-yourself) to avoid the
+  download.
 - **Android:** nothing to add. Call `requestUsbPermission` or
   `requestBluetoothPermission` before the first print.
 - **iOS:** add `NSBluetoothAlwaysUsageDescription` and
@@ -69,6 +71,26 @@ be on paper. Ask the person before printing it again.
   `strict: true` to get `ambiguous` in place of a guess.
 - A network print is not encrypted. Use it only on a network you trust.
 - `loadFonts` replaces the built in Cairo with your own fonts.
+
+## Building with Rust yourself
+
+The first build for each platform downloads one file from this project's GitHub
+releases. The plugin holds the SHA-256 of every file and refuses one that does
+not match.
+
+To build that file from the source in this package instead, install Rust with
+rustup (<https://rustup.rs>) and add this to your app's `pubspec.yaml`:
+
+```yaml
+hooks:
+  user_defines:
+    tillroll:
+      build_from_source: true
+```
+
+If your build machines cannot reach GitHub, keep a copy of the release's files
+and set `download_from: https://your.server/folder/` in the same place. The
+check stays the same.
 
 Licensed under MIT or Apache-2.0, as you prefer. Cairo has its own licence, the
 SIL Open Font License.

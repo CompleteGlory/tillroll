@@ -7,7 +7,7 @@
 - **Rust crates** (`crates/tillroll-usb`, `crates/tillroll`): written and tested.
 - **Flutter plugin** (`flutter/`): written, with Dart tests.
 - **Example app** (`flutter/example/`): run on a Mac, an iPhone simulator and an Android emulator. All three drew the Arabic receipt and sent identical bytes to a stand in network printer. `test_driver/app_test.dart` repeats this check.
-- **Not done**: any real printer test, a print over Bluetooth, a run on a real iPhone, Windows and Linux app builds, and signed ready built files.
+- **Not done**: any real printer test, a print over Bluetooth, a run on a real iPhone, Windows and Linux app builds, and the first release of ready made files.
 
 ## Summary
 
@@ -42,7 +42,7 @@ Many Flutter packages reach desktop USB printers through the system print queue,
 | Licence | MIT or Apache 2.0, at the user's choice | The usual Rust pair. |
 | Arabic | Draw text as an image | Printers' built in Arabic varies by model. |
 | Fonts | The app supplies them. Cairo is an optional feature of the Rust crate, and the Flutter plugin turns it on. | Keeps the crate small by default. |
-| Rust in Flutter | A build hook (`flutter/hook/build.dart`) | It works on every platform with no podspec. |
+| Rust in Flutter | A build hook (`flutter/hook/build.dart`) | It works on every platform with no podspec. It downloads a ready made file, or builds with Rust when the app asks. |
 | iOS | Network and Bluetooth, no USB | iOS has no general USB access for apps. |
 | Network | An optional `network` feature of `tillroll` | It is small and needs only the standard library. |
 | Bluetooth on Android | Our own Kotlin code | It can also connect to cheap portable printers that refuse a secure link. |
@@ -93,12 +93,12 @@ One risk is kept on purpose: with two printers of the same model and no serial n
 - Network printing is not encrypted and has no sign in, because port 9100 has neither.
 - Receipts can hold customer names, so errors and logs never include the content.
 - Images come from the app and may be damaged. Decoding has a size limit and returns an error instead of crashing.
-- When ready built files exist, they will be signed, and the build hook will check the signature before using them.
+- The build hook downloads a ready made file over HTTPS and uses it only when its SHA-256 matches the one inside the plugin. A published plugin version cannot change, so its checksums cannot either. This does the job of a signature without a key to look after.
 
 ## Before the plugin is released
 
 1. Print on real printers and fill in a table of what was tested (AC-8).
-2. Let the build hook fetch signed, ready built files, so that app developers do not need Rust (AC-7).
+2. Release the first ready made files and pin them, so that app developers do not need Rust (AC-7). The hook, the build workflow and the pinning tool are written.
 3. Build the example on Windows and Linux.
 4. Publish the plugin, after the two Rust crates it builds on.
 

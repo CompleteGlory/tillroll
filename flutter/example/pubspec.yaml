@@ -22,3 +22,9 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   default-flavor: production
+
+# This app tests the Rust code in this repository, so it never downloads it.
+hooks:
+  user_defines:
+    tillroll:
+      build_from_source: true
