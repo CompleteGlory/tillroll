@@ -9,7 +9,7 @@ correct Arabic.
 | [`crates/tillroll`](crates/tillroll) | Draws receipts and makes print jobs (Rust) |
 | [`crates/tillroll-usb`](crates/tillroll-usb) | Finds USB printers and writes to them (Rust) |
 
-**Not released yet.** It has not been tested on real printers. The plan is in
+**Not released yet.** It has not been tested on real printers. The design is in
 [`docs/design.md`](docs/design.md).
 
 ## Working on it
@@ -32,3 +32,9 @@ flutter_rust_bridge_codegen generate
 The rules for recognising a USB printer exist in Rust and in Kotlin. Both are
 checked against `crates/tillroll-usb/testdata/printer_rules.txt`; copy it to
 `flutter/android/src/test/` when it changes.
+
+## Licence
+
+[MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), as you prefer. The bundled
+Cairo font has its own licence, the
+[SIL Open Font License](crates/tillroll/fonts/OFL.txt).
