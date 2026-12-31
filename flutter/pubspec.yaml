@@ -2,7 +2,7 @@ name: tillroll
 description: >-
   Print receipts from Flutter over USB, network and Bluetooth, with correct
   Arabic. Writes straight to USB printers on Windows, macOS, Linux and Android.
-version: 0.1.0
+version: 0.1.1
 repository: https://github.com/CompleteGlory/tillroll/tree/main/flutter
 issue_tracker: https://github.com/CompleteGlory/tillroll/issues
 
