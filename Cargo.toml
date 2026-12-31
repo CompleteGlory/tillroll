@@ -8,8 +8,8 @@ edition = "2021"
 rust-version = "1.88"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/CompleteGlory/tillroll"
-# Nothing is published until it has printed on real printers (docs/design.md, AC-8).
-publish = false
+# The two crates only. The Flutter plugin waits for real printers (docs/design.md, AC-8).
+publish = true
 
 # The Flutter plugin's Rust half asks for the published crates; inside this
 # repository it gets the local ones.

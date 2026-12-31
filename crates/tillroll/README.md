@@ -1,5 +1,8 @@
 # tillroll
 
+> **Not yet tested on real printers.** This is an early version. Try it with
+> your own printer before you rely on it.
+
 Draw a receipt as an image and turn it into a print job.
 
 Receipt printers disagree about Arabic: some have no Arabic letters, others

@@ -1,6 +1,6 @@
 # Design of tillroll
 
-**Status**: in progress. Nothing is published until it has printed on real printers.
+**Status**: in progress. The Rust crates may be published early, marked as untested. The Flutter plugin waits until it has printed on real printers.
 
 ## Where the work stands
 
@@ -95,11 +95,11 @@ One risk is kept on purpose: with two printers of the same model and no serial n
 - Images come from the app and may be damaged. Decoding has a size limit and returns an error instead of crashing.
 - When ready built files exist, they will be signed, and the build hook will check the signature before using them.
 
-## Before the first release
+## Before the plugin is released
 
 1. Print on real printers and fill in a table of what was tested (AC-8).
 2. Let the build hook fetch signed, ready built files, so that app developers do not need Rust (AC-7).
 3. Build the example on Windows and Linux.
-4. Publish `tillroll-usb`, `tillroll` and then the plugin, in that order.
+4. Publish the plugin, after the two Rust crates it builds on.
 
 Text sent as printer commands, barcodes, printer status, network search and Bluetooth on Linux are left out of the first version.

@@ -1,5 +1,8 @@
 # tillroll-usb
 
+> **Not yet tested on real printers.** This is an early version. Try it with
+> your own printer before you rely on it.
+
 Find USB receipt printers and write to them on Windows, macOS and Linux. The
 bytes are sent unchanged, so any printer language works.
 

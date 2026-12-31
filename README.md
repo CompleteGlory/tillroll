@@ -9,7 +9,8 @@ correct Arabic.
 | [`crates/tillroll`](crates/tillroll) | Draws receipts and makes print jobs (Rust) |
 | [`crates/tillroll-usb`](crates/tillroll-usb) | Finds USB printers and writes to them (Rust) |
 
-**Not released yet.** It has not been tested on real printers. The design is in
+**Early version, not yet tested on real printers.** The two Rust crates can be
+published; the Flutter plugin is not released yet. The design is in
 [`docs/design.md`](docs/design.md).
 
 ## Working on it
