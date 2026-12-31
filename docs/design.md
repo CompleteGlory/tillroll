@@ -7,7 +7,8 @@
 - **Rust crates** (`crates/tillroll-usb`, `crates/tillroll`): written and tested.
 - **Flutter plugin** (`flutter/`): written, with Dart tests.
 - **Example app** (`flutter/example/`): run on a Mac, an iPhone simulator and an Android emulator. All three drew the Arabic receipt and sent identical bytes to a stand in network printer. `test_driver/app_test.dart` repeats this check.
-- **Not done**: any real printer test, a print over Bluetooth, a run on a real iPhone, Windows and Linux app builds, and the first release of ready made files.
+- **Ready made files**: released as `native-v0.1.0` and pinned in the plugin. With Rust hidden, the example ran on a Mac and built for Android and iPhone. The Windows and Linux files have been built but never run.
+- **Not done**: any real printer test, a print over Bluetooth, a run on a real iPhone, and Windows and Linux app builds.
 
 ## Summary
 
@@ -98,8 +99,7 @@ One risk is kept on purpose: with two printers of the same model and no serial n
 ## Before the plugin is released
 
 1. Print on real printers and fill in a table of what was tested (AC-8).
-2. Release the first ready made files and pin them, so that app developers do not need Rust (AC-7). The hook, the build workflow and the pinning tool are written.
-3. Build the example on Windows and Linux.
-4. Publish the plugin, after the two Rust crates it builds on.
+2. Build and run the example on Windows and Linux.
+3. Publish the plugin, after the two Rust crates it builds on.
 
 Text sent as printer commands, barcodes, printer status, network search and Bluetooth on Linux are left out of the first version.
