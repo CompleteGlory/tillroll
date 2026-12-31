@@ -1,0 +1,16 @@
+/* tillroll: white paper, black ink, and the green of an old shop ledger. */
+@font-face { font-family: Cairo; src: url(../../crates/tillroll/fonts/Cairo-Regular.ttf); font-weight: 400 }
+@font-face { font-family: Cairo; src: url(../../crates/tillroll/fonts/Cairo-Bold.ttf); font-weight: 700 }
+:root { --green: #0f5c46; --ink: #1a1418; --paper: #fff }
+* { box-sizing: border-box; margin: 0 }
+body { position: relative; overflow: hidden; font-family: Cairo; background: var(--green); color: var(--paper) }
+
+.receipt { background: var(--paper); padding: 0 26px 34px }
+.receipt img { display: block; width: 100%; mix-blend-mode: multiply }
+
+/* The name: "ll" is paper hanging from the roll, "o" is the roll. */
+.name { display: flex; align-items: flex-start; font-weight: 700; font-size: var(--s); line-height: 1; height: calc(var(--s) * 1.35); letter-spacing: 0 }
+.name span { height: calc(var(--s) * 1); line-height: 1 }
+.name i { width: calc(var(--s) * .14); margin: calc(var(--s) * .13) calc(var(--s) * .062) 0; background: currentColor }
+.name b { width: calc(var(--s) * .6); height: calc(var(--s) * .6); margin: calc(var(--s) * .265) calc(var(--s) * .03) 0; border-radius: 50%;
+  background: radial-gradient(circle, #0000 0 27%, currentColor 28% 46%, #0000 47% 51%, currentColor 52% 70%) }

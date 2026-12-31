@@ -1,16 +1,31 @@
-# tillroll
+<p align="center">
+  <img src="docs/images/banner.png" alt="tillroll: receipt printing for Flutter and Rust, with Arabic that comes out right" width="100%">
+</p>
 
-Print receipts from Flutter and Rust over USB, network and Bluetooth, with
-correct Arabic.
+<p align="center">
+  <a href="https://pub.dev/packages/tillroll"><img src="https://img.shields.io/pub/v/tillroll?color=0f5c46&label=pub.dev" alt="Version on pub.dev"></a>
+  <a href="https://crates.io/crates/tillroll"><img src="https://img.shields.io/crates/v/tillroll?color=0f5c46&label=tillroll" alt="tillroll on crates.io"></a>
+  <a href="https://crates.io/crates/tillroll-usb"><img src="https://img.shields.io/crates/v/tillroll-usb?color=0f5c46&label=tillroll-usb" alt="tillroll-usb on crates.io"></a>
+</p>
 
-| Folder | What it is |
-|---|---|
-| [`flutter`](flutter) | The Flutter plugin |
-| [`crates/tillroll`](crates/tillroll) | Draws receipts and makes print jobs (Rust) |
-| [`crates/tillroll-usb`](crates/tillroll-usb) | Finds USB printers and writes to them (Rust) |
+Print receipts from Flutter and Rust over USB, network and Bluetooth. tillroll
+draws each receipt itself, so Arabic comes out joined and in the right order.
 
-**Early version.** Few real printers have been tried so far. The design is in
-[`docs/design.md`](docs/design.md).
+![Left: Arabic letters apart and in the wrong order. Right: the same receipt drawn by tillroll, joined and in order](docs/images/arabic.png)
+
+<sup>The left side is an illustration of a common fault, not a photo of a print.</sup>
+
+**Early version.** Few real printers have been tried so far.
+
+## Start here
+
+| Package | Use it to | Install |
+|---|---|---|
+| [`tillroll` for Flutter](flutter) | Draw receipts and print them from an app | `flutter pub add tillroll` |
+| [`tillroll` for Rust](crates/tillroll) | Draw receipts and make print jobs | `cargo add tillroll` |
+| [`tillroll-usb`](crates/tillroll-usb) | Find USB printers and write to them | `cargo add tillroll-usb` |
+
+How it works, and why, is in [`docs/design.md`](docs/design.md).
 
 ## Working on it
 
@@ -50,6 +65,19 @@ dart tool/pin_prebuilt.dart native-v0.1.0 path/to/SHA256SUMS
 
 Until files are pinned, every build uses Rust. The example app always does, so
 it runs the code you are changing.
+
+### Pictures
+
+The logo and the README pictures are made from `docs/brand`, on a Mac. Their
+receipts are drawn by tillroll itself:
+
+```bash
+cargo run -p tillroll --all-features --example receipt -- docs/images
+```
+
+```bash
+swift docs/brand/render.swift
+```
 
 ## Licence
 

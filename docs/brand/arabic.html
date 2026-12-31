@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+  body { width: 1280px; height: 430px; background: var(--ink); display: grid; grid-template-columns: 1fr 1fr }
+  section { padding: 44px 56px 0 }
+  section + section { background: var(--green) }
+  h2 { font-size: 27px; line-height: 1.3; font-weight: 700; margin-bottom: 22px }
+  .receipt { padding: 30px 32px 46px; color: #000; height: 268px }
+  .row { display: flex; justify-content: space-between; font-size: 31px; line-height: 1.75; white-space: pre }
+  .big { font-size: 46px; font-weight: 700; justify-content: center; line-height: 1.5 }
+  .rule { height: 2px; background: #000; margin: 4px 0 6px }
+</style>
+<body>
+<section><h2>Arabic sent as plain text, on many printers</h2>
+  <div class="receipt torn" id="broken"></div></section>
+<section><h2>The same receipt, drawn by tillroll</h2>
+  <div class="receipt torn"><img src="../images/receipt-lines.png"></div></section>
+<script>
+  // Letters apart and in the wrong order, as a printer without Arabic shaping
+  // puts them on paper. Drawn here to show the fault: not a photo of a print.
+  const wrong = (s) => '\u202D' + [...s].join('\u200C') + '\u202C';
+  document.getElementById('broken').innerHTML =
+    `<div class="row big"><span>${wrong('مقهى النيل')}</span></div><div class="rule"></div>` +
+    [['قهوة تركي', '55.00'], ['كيكة البرتقال', '60.00']]
+      .map(([a, b]) => `<div class="row"><span>${b}</span><span>${wrong(a)}</span></div>`).join('');
+</script>
+<script src="brand.js"></script>

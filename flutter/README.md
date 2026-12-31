@@ -1,26 +1,97 @@
-# tillroll
+<p align="center">
+  <img src="https://raw.githubusercontent.com/CompleteGlory/tillroll/main/docs/images/banner.png" alt="tillroll: receipt printing for Flutter and Rust, with Arabic that comes out right" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://pub.dev/packages/tillroll"><img src="https://img.shields.io/pub/v/tillroll?color=0f5c46&label=pub.dev" alt="Version on pub.dev"></a>
+  <a href="https://crates.io/crates/tillroll"><img src="https://img.shields.io/crates/v/tillroll?color=0f5c46&label=crates.io" alt="Version on crates.io"></a>
+  <a href="#licence"><img src="https://img.shields.io/badge/licence-MIT%20or%20Apache%202.0-0f5c46" alt="Licence: MIT or Apache 2.0"></a>
+</p>
+
+Print receipts from Flutter over **USB, network and Bluetooth**. tillroll draws
+the receipt, turns it into a print job and sends it, on phones, tablets and
+desktops.
 
 > **Early version.** Few real printers have been tried, and not every platform
 > and connection below. Test with your own printer before you rely on it.
 
-Print receipts from Flutter over USB, network and Bluetooth, with correct
-Arabic.
+## Print your first receipt
+
+```bash
+flutter pub add tillroll
+```
 
 ```dart
+import 'package:tillroll/tillroll.dart';
+
 final receipt = await Tillroll.render(
   const [
-    ReceiptText('مقهى النيل', size: 40, bold: true, align: ReceiptAlign.center),
+    ReceiptText(
+      'مقهى النيل',
+      size: 40,
+      bold: true,
+      align: ReceiptAlign.center,
+    ),
     ReceiptRule(),
     ReceiptRow('قهوة تركي', '55.00'),
-    ReceiptQr('https://example.com'),
+    ReceiptRow('Iced Latte كبير', '85.00'),
+    ReceiptRule(),
+    ReceiptRow(
+      'الإجمالي',
+      '140.00 ج.م',
+      size: 36,
+      bold: true,
+    ),
   ],
   paper: const Paper.mm80(rightToLeft: true),
 );
+```
+
+<p align="center"><img src="https://raw.githubusercontent.com/CompleteGlory/tillroll/main/docs/images/receipt-quick.png" alt="The receipt this code draws: Nile Café in Arabic, two coffees and a total" width="380"></p>
+
+Turn it into a job and send it, whichever way the printer is connected:
+
+```dart
 final job = await Tillroll.job(receipt);
 
+// USB
 final printers = await Tillroll.listUsb();
 await Tillroll.sendUsb(printers.first.id, job);
+
+// Network
+await Tillroll.sendNetwork('192.168.1.50', job);
+
+// Bluetooth
+final nearby = await Tillroll.listBluetooth();
+await Tillroll.sendBluetooth(nearby.first.address, job);
 ```
+
+On Android, ask with `requestUsbPermission` or `requestBluetoothPermission`
+first. For Star printers, pass `language: PrinterLanguage.star` to `job`.
+
+## Arabic that comes out right
+
+![Left: Arabic letters apart and in the wrong order. Right: the same receipt drawn by tillroll, joined and in order](https://raw.githubusercontent.com/CompleteGlory/tillroll/main/docs/images/arabic.png)
+
+Printers disagree about Arabic. Some have no Arabic letters; others print them
+apart or in the wrong order. tillroll draws every line itself and sends a
+picture, so a printer only has to print an image. Arabic and English can share
+a line. (The left side is an illustration, not a photo of a print.)
+
+## What goes on a receipt
+
+| Block | What it prints |
+|---|---|
+| `ReceiptText` | A line or paragraph, in any size, bold or aligned |
+| `ReceiptRow` | A label and a value at opposite edges |
+| `ReceiptBox` | Text in a frame, such as an order number |
+| `ReceiptImage` | A logo: PNG, JPEG, WebP or GIF |
+| `ReceiptQr` | A QR code |
+| `ReceiptRule`, `ReceiptGap` | A line across, or blank paper |
+
+Use `Paper.mm80()`, `Paper.mm58()` or any width in dots. `toRgba()` on the drawn
+receipt gives you a preview for the screen, and `openDrawerJob()` opens a cash
+drawer plugged into the printer.
 
 Already have ESC/POS bytes? Skip the drawing and send them: they are not
 changed.
@@ -95,5 +166,7 @@ If your build machines cannot reach GitHub, keep a copy of the release's files
 and set `download_from: https://your.server/folder/` in the same place. The
 check stays the same.
 
-Licensed under MIT or Apache-2.0, as you prefer. Cairo has its own licence, the
-SIL Open Font License.
+## Licence
+
+MIT or Apache 2.0, as you prefer. The built in Cairo font has its own licence,
+the SIL Open Font License.
