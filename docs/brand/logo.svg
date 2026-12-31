@@ -1,12 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="tillroll">
-  <rect width="512" height="512" rx="112" fill="#0f5c46"/>
-  <!-- The paper, torn off at the bottom. -->
-  <path fill="#fff" d="M308 208h84v232l-14 -16l-14 16l-14 -16l-14 16l-14 -16l-14 16z"/>
-  <!-- The roll. -->
-  <circle cx="256" cy="208" r="136" fill="#fff"/>
-  <g fill="none" stroke="#0f5c46" stroke-width="9">
-    <circle cx="256" cy="208" r="106"/>
-    <circle cx="256" cy="208" r="78"/>
-  </g>
-  <circle cx="256" cy="208" r="44" fill="#1a1418"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="tillroll" role="img" viewBox="0 0 512 512"><rect width="512" height="512" fill="#0f5c46" rx="112"/><path fill="#fff" d="M308 208h84v232l-14 -16l-14 16l-14 -16l-14 16l-14 -16l-14 16z"/><circle cx="256" cy="208" r="136" fill="#fff"/><g fill="none" stroke="#0f5c46" stroke-width="9"><circle cx="256" cy="208" r="106"/><circle cx="256" cy="208" r="78"/></g><circle cx="256" cy="208" r="44" fill="#1a1418"/></svg>
