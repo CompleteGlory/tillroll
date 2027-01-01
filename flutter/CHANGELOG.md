@@ -1,3 +1,9 @@
+## Unreleased
+
+- Fixed: on an iPhone, the first network print could fail with `unreachable`
+  while the iPhone was still asking for local network access. It now waits for
+  the answer and then prints.
+
 ## 0.1.5
 
 - Photos as ASCII art are clearer: faces stand out more, and a plain background

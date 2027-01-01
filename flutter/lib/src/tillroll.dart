@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'bluetooth.dart';
 import 'failure.dart';
 import 'jobs.dart';
+import 'local_network.dart';
 import 'native.dart';
 import 'native/api.dart' as native;
 import 'receipt.dart';
@@ -121,6 +122,9 @@ abstract final class Tillroll {
   /// Send [bytes], unchanged, to the printer at [host].
   ///
   /// The connection is not encrypted: use it only on a network you trust.
+  ///
+  /// The first time on an iPhone, the system asks the person to allow local
+  /// network access. This waits up to a minute for the answer.
   static Future<void> sendNetwork(
     String host,
     Uint8List bytes, {
@@ -131,8 +135,10 @@ abstract final class Tillroll {
     }
     return _jobs.run(
       'net $host:$port',
-      () => callNative(
-        () => native.networkSend(host: host, port: port, bytes: bytes),
+      () => sendPastPrompt(
+        () => callNative(
+          () => native.networkSend(host: host, port: port, bytes: bytes),
+        ),
       ),
     );
   }
