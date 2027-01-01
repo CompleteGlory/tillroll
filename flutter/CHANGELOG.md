@@ -1,3 +1,8 @@
+## Unreleased
+
+- Photos as ASCII art are clearer: faces stand out more, and a plain background
+  is drawn lightly.
+
 ## 0.1.4
 
 - Added: `ReceiptTextPicture` prints a photo as ASCII art, drawn with small

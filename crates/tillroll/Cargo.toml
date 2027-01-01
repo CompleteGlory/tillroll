@@ -1,6 +1,6 @@
 [package]
 name = "tillroll"
-description = "Draw receipts with correct Arabic and turn them into ESC/POS or Star print jobs"
+description = "Print receipts on ESC/POS and Star thermal printers, with correct Arabic and photos as ASCII art"
 version = "0.1.2"
 edition.workspace = true
 # cosmic-text needs it.
@@ -9,7 +9,7 @@ license.workspace = true
 repository.workspace = true
 publish.workspace = true
 readme = "README.md"
-keywords = ["receipt", "escpos", "arabic", "thermal", "printer"]
+keywords = ["receipt", "escpos", "arabic", "printer", "ascii-art"]
 categories = ["rendering", "hardware-support"]
 
 [features]

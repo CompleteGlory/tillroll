@@ -127,9 +127,9 @@ final receipt = await Tillroll.render([ReceiptTextPicture(photo)]);
 final text = await Tillroll.textPicture(photo, columns: 96);
 ```
 
-`photo` is the bytes of a PNG, JPEG, WebP or GIF. A busy background hides the
-subject, so cut it out first and pass a PNG: clear parts stay blank. tillroll
-does not remove backgrounds itself. Show the plain characters in a font whose
+`photo` is the bytes of a PNG, JPEG, WebP or GIF. A plain background
+is drawn lightly so a face stands out. A busy one, such as leaves or a crowd, is
+printed as it is and can hide the subject, so cut it out first. Show the plain characters in a font whose
 letters are all one width.
 
 ## Where it prints
