@@ -1,37 +1,37 @@
 // Written by tool/pin_prebuilt.dart. Do not edit by hand.
 
 /// The GitHub release that holds the files.
-const prebuiltTag = 'native-v0.1.0';
+const prebuiltTag = 'native-v0.1.1';
 
 /// The Rust code they were built from, see `rustFingerprint`.
 const prebuiltFingerprint =
-    '7ee6c7b8d048f9447f3d8b04280069d6eb329210290074b4ca7e522e9c6ebb8f';
+    'e9cf48d64e1314943938d9c0372a3577a4afbc0500797e61424ef549f8774a2e';
 
 /// Rust target to the SHA-256 of its file. While this is empty, every build
 /// uses Rust.
 const prebuiltSha256 = <String, String>{
   'armv7-linux-androideabi':
-      '9c6ee50d874ee98c818ebcb1a2b60460b4c88e0ebb8be37d916bba49e0f7b6ad',
+      'a559ad8a51a859510c7fdd8b2d701c9e43b6c4bac100aa9b789d4d92b86623b1',
   'aarch64-linux-android':
-      '01f80dc6c31100a43e87eb0d1fd5d0487c38a832eb1676acee88d34769d8c58a',
+      'fe87461ea3fee2f9eb7ac872b3d05f0fbd0e7cec5f9e290a4b8c70f83c6cc2a1',
   'x86_64-linux-android':
-      'd9e868705db05f85a03be3bd03c24114d891035c26d9d47af157f23997da2e9b',
+      '6295745ed52633106879afcff2fdf7d2a101f79c613fcc578eaedd75cf6c1a47',
   'aarch64-apple-ios':
-      'a346bbeafe6500e56e7190a213d82bf7ddb9936156bb1fab544c94394ae9a215',
+      '0832ac097daed48e6e4abcb04be37ef01298b2d1e8e93c9ba141645d1440cd35',
   'aarch64-apple-ios-sim':
-      '419f2c20abf680e262ffd36e6905b35f6ac38a51203b03a03d89889a1039c18a',
+      '688db991c835d2d18f1aa178eb2b211fe690caec40e76ac0cd4a43e0fceca0bf',
   'x86_64-apple-ios':
-      '86cf07b7dc4170870591f0925ab86da90eda80e82a4b1006487b967c7244e805',
+      '7ca7fea74025f4a160291fb7779e4aad37eea2fb8ac321dc2e2f3147e0f45383',
   'aarch64-apple-darwin':
-      '2bdcd6648a3d45e10727047b6f1710039245a94694cb14182824d565c241a803',
+      '20f8cfe6069d04179a89f7f9d2ef67e0beef6577c459fef38a2a47acb8c08d71',
   'x86_64-apple-darwin':
-      '5c299712af05d79f7892e3fb7e8f087f0891d96416a05349a7b6d5d9e2c71ba1',
+      '11f975e4be5dc7ce16886f503f62c84fb0b3d5957c44627475c9bf17e591863f',
   'aarch64-pc-windows-msvc':
-      'd32d878c65bb93b82323855ca35bc02de59c2f6a53fe7001c20c747d73c0a697',
+      '43b860a2ab7f96f76c785b60106e429f5cde43fa65039388ec86c10c03a587c3',
   'x86_64-pc-windows-msvc':
-      '161b41c88332f88affbef92020aa38071992cd47c86185d0fd854ff11eb167a7',
+      '1e30d658720c2caf56ceee547a53831b6a2b01fcbb714a787f7decd39f367c89',
   'aarch64-unknown-linux-gnu':
-      '9fa7c5f5490f84218ab7f5dc1d6fb74ff866b8fde266980c69119ce703908880',
+      'e78d1fdaebf2b8e4465f65089cdf18aa529065910f1371eaabc88cecdc45d4c1',
   'x86_64-unknown-linux-gnu':
-      '90b9f85f94b605dace45f0c10c4e638df4fc5449c096691499b10bf0821892e7',
+      '5e9d249018ac76de1fbb6f43f340fb8e27759cbb630f1470d489fe5731036f7f',
 };
