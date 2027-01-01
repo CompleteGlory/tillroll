@@ -21,6 +21,9 @@ const STALL_TIMEOUT: Duration = Duration::from_secs(20);
 const QUIET: Duration = Duration::from_millis(200);
 /// or this long in all.
 const LAST_STATUS: Duration = Duration::from_secs(5);
+/// How much to hand over at a time. Windows takes a block of any size at once,
+/// before the printer has any of it, and a cut connection would go unseen.
+const PIECE: usize = 16 * 1024;
 /// How long to wait before trying a busy connection again.
 const PAUSE: Duration = Duration::from_millis(5);
 
@@ -68,7 +71,7 @@ pub fn send(host: &str, port: u16, bytes: &[u8]) -> Result<(), NetworkError> {
         // Star printers keep sending status. If nobody reads it, they stop
         // taking data and the job never prints, so read and drop it.
         drop_status(&mut stream);
-        match stream.write(left) {
+        match stream.write(&left[..left.len().min(PIECE)]) {
             Ok(0) => return Err(NetworkError::Io("the connection closed".into())),
             Ok(n) => {
                 left = &left[n..];
