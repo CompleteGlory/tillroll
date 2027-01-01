@@ -70,7 +70,7 @@ class TillrollNative
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => 1149527901;
+  int get rustContentHash => -1154514251;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -105,6 +105,11 @@ abstract class TillrollNativeApi extends BaseApi {
     required String host,
     required int port,
     required List<int> bytes,
+  });
+
+  Future<String> crateApiTextPicture({
+    required List<int> file,
+    required int columns,
   });
 
   Future<List<UsbDevice>> crateApiUsbList();
@@ -302,6 +307,40 @@ class TillrollNativeApiImpl extends TillrollNativeApiImplPlatform
   );
 
   @override
+  Future<String> crateApiTextPicture({
+    required List<int> file,
+    required int columns,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(file, serializer);
+          sse_encode_u_16(columns, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 6,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_failure,
+        ),
+        constMeta: kCrateApiTextPictureConstMeta,
+        argValues: [file, columns],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiTextPictureConstMeta => const TaskConstMeta(
+    debugName: "text_picture",
+    argNames: ["file", "columns"],
+  );
+
+  @override
   Future<List<UsbDevice>> crateApiUsbList() {
     return handler.executeNormal(
       NormalTask(
@@ -310,7 +349,7 @@ class TillrollNativeApiImpl extends TillrollNativeApiImplPlatform
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 6,
+            funcId: 7,
             port: port_,
           );
         },
@@ -346,7 +385,7 @@ class TillrollNativeApiImpl extends TillrollNativeApiImplPlatform
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 7,
+            funcId: 8,
             port: port_,
           );
         },

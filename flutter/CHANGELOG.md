@@ -1,3 +1,11 @@
+## Unreleased
+
+- Added: `ReceiptTextPicture` prints a photo drawn with small letters, and
+  `Tillroll.textPicture` gives it as plain characters.
+- Fixed: on a Mac, the list of USB printers no longer shows Bluetooth speakers
+  and earbuds.
+- The example app can print on Star printers.
+
 ## 0.1.3
 
 - Fixed: on Windows, a network print could wait for as long as the printer kept

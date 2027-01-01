@@ -58,6 +58,17 @@ abstract final class Tillroll {
     );
   }
 
+  /// Turn a PNG, JPEG, WebP or GIF into lines of plain characters, [columns]
+  /// wide (held between 8 and 1,024).
+  ///
+  /// Show it in a font whose letters are all one width. Clear parts stay
+  /// blank, so cut the background out for the clearest result. To print one,
+  /// use [ReceiptTextPicture].
+  static Future<String> textPicture(Uint8List file, {int columns = 96}) =>
+      callNative(
+        () => native.textPicture(file: file, columns: columns.clamp(8, 1024)),
+      );
+
   /// The bytes that print [image]. [cut] cuts the paper after it; a Star
   /// printer always cuts.
   static Future<Uint8List> job(
@@ -207,6 +218,12 @@ native.BlockData blockData(ReceiptBlock block) {
       native.BlockKind.image,
       file: b.file,
       a: b.maxWidth,
+      b: b.maxHeight,
+    ),
+    ReceiptTextPicture b => data(
+      native.BlockKind.textPicture,
+      file: b.file,
+      a: b.letter,
       b: b.maxHeight,
     ),
     ReceiptQr b => data(native.BlockKind.qr, text: b.text, b: b.module),

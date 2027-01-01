@@ -73,6 +73,7 @@ pub enum BlockKind {
     Gap,
     Boxed,
     Image,
+    TextPicture,
     Qr,
 }
 
@@ -93,9 +94,9 @@ pub struct BlockData {
     pub side: Side,
     pub indent: u16,
     pub file: Vec<u8>,
-    /// Image width, or the height of a gap.
+    /// Image width, the height of a gap, or the letter size of a text picture.
     pub a: u16,
-    /// Image height, or the dots to a QR square.
+    /// Image or text picture height, or the dots to a QR square.
     pub b: u16,
 }
 
@@ -154,11 +155,22 @@ fn block(b: BlockData) -> Block {
             max_width: b.a,
             max_height: b.b,
         },
+        BlockKind::TextPicture => Block::TextPicture {
+            file: b.file,
+            letter: b.a.min(255) as u8,
+            max_height: b.b,
+        },
         BlockKind::Qr => Block::Qr {
             text: b.text,
             module: b.b.min(255) as u8,
         },
     }
+}
+
+/// A picture as lines of plain characters.
+pub fn text_picture(file: Vec<u8>, columns: u16) -> Result<String, Failure> {
+    tillroll::text_picture(&file, columns)
+        .ok_or_else(|| failure("bad_receipt", "the image could not be read"))
 }
 
 /// The print job for a drawing.

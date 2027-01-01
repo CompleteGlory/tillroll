@@ -35,6 +35,15 @@ void main() {
     expect(blockData(const ReceiptQr('x', module: 4)).b, 4);
   });
 
+  test('a text picture reaches Rust with its size', () {
+    final file = Uint8List.fromList([1, 2]);
+    final plain = blockData(ReceiptTextPicture(file));
+    expect(plain.kind, native.BlockKind.textPicture);
+    expect((plain.file, plain.a, plain.b), (file, 1, 1600));
+    final big = blockData(ReceiptTextPicture(file, letter: 2, maxHeight: 400));
+    expect((big.a, big.b), (2, 400));
+  });
+
   test('numbers too big for Rust are held to its limit', () {
     expect(blockData(const ReceiptGap(-5)).a, 0);
     expect(blockData(const ReceiptGap(1000000)).a, 65535);

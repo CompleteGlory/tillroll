@@ -13,7 +13,7 @@ let images = brand.deletingLastPathComponent().appendingPathComponent("images")
 let pages: [(String, CGFloat, CGFloat, CGFloat)] = [
   ("banner.html", 1280, 520, 2), ("arabic.html", 1280, 430, 2),
   ("social.html", 1280, 640, 1), ("logo.svg", 512, 512, 1),
-  ("printed.html", 1280, 720, 1.5),
+  ("printed.html", 1280, 720, 1.5), ("letters.html", 1280, 720, 1.5),
 ]
 
 final class Renderer: NSObject, WKNavigationDelegate {
@@ -52,7 +52,7 @@ final class Renderer: NSObject, WKNavigationDelegate {
       image.draw(in: NSRect(x: 0, y: 0, width: width * scale, height: height * scale))
       NSGraphicsContext.current!.flushGraphics()
       // Photos are far smaller as JPEG.
-      let photo = page == "printed.html"
+      let photo = ["printed.html", "letters.html"].contains(page)
       let name = page.split(separator: ".")[0] + (photo ? ".jpg" : ".png")
       try! bitmap.representation(using: photo ? .jpeg : .png, properties: [.compressionFactor: 0.86])!
         .write(to: images.appendingPathComponent(String(name)))

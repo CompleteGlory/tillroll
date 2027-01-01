@@ -98,12 +98,32 @@ over the network from a Mac. See
 | `ReceiptRow` | A label and a value at opposite edges |
 | `ReceiptBox` | Text in a frame, such as an order number |
 | `ReceiptImage` | A logo: PNG, JPEG, WebP or GIF |
+| `ReceiptTextPicture` | A photo drawn with small letters |
 | `ReceiptQr` | A QR code |
 | `ReceiptRule`, `ReceiptGap` | A line across, or blank paper |
 
 Use `Paper.mm80()`, `Paper.mm58()` or any width in dots. `toRgba()` on the drawn
 receipt gives you a preview for the screen, and `openDrawerJob()` opens a cash
 drawer plugged into the printer.
+
+### A photo in letters
+
+![A portrait printed on receipt paper, made of small letters](https://raw.githubusercontent.com/CompleteGlory/tillroll/main/docs/images/letters.jpg)
+
+Printed on a Star TSP100III by an early version of this feature, from a photo with
+its background cut out.
+
+```dart
+final receipt = await Tillroll.render([ReceiptTextPicture(photo)]);
+
+// Or as plain characters, for a screen or a file
+final text = await Tillroll.textPicture(photo, columns: 96);
+```
+
+`photo` is the bytes of a PNG, JPEG, WebP or GIF. A busy background hides the
+subject, so cut it out first and pass a PNG: clear parts stay blank. tillroll
+does not remove backgrounds itself. Show the plain characters in a font whose
+letters are all one width.
 
 Already have ESC/POS bytes? Skip the drawing and send them: they are not
 changed.

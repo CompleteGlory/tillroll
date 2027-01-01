@@ -51,6 +51,13 @@ Future<Drawing> draw({
   fonts: fonts,
 );
 
+/// A picture as lines of plain characters.
+Future<String> textPicture({required List<int> file, required int columns}) =>
+    TillrollNative.instance.api.crateApiTextPicture(
+      file: file,
+      columns: columns,
+    );
+
 /// The print job for a drawing.
 Future<Uint8List> job({
   required int width,
@@ -81,10 +88,10 @@ class BlockData {
   final int indent;
   final Uint8List file;
 
-  /// Image width, or the height of a gap.
+  /// Image width, the height of a gap, or the letter size of a text picture.
   final int a;
 
-  /// Image height, or the dots to a QR square.
+  /// Image or text picture height, or the dots to a QR square.
   final int b;
 
   const BlockData({
@@ -130,7 +137,7 @@ class BlockData {
           b == other.b;
 }
 
-enum BlockKind { text, row, rule, gap, boxed, image, qr }
+enum BlockKind { text, row, rule, gap, boxed, image, textPicture, qr }
 
 class Drawing {
   final int width;

@@ -4,6 +4,7 @@ use cosmic_text::{Attrs, Buffer, Color, Family, LayoutRun, Metrics, Shaping, Wei
 
 use crate::canvas::{Bitmap, Canvas};
 use crate::receipt::FULL_WIDTH;
+use crate::text_art::{TextPicture, LETTER_H, LETTER_W};
 use crate::{Align, Block, Direction, Fonts, Paper, TextStyle};
 
 const MARGIN: i32 = 16;
@@ -60,6 +61,13 @@ pub fn render(blocks: &[Block], paper: &Paper, fonts: &mut Fonts) -> Result<Rend
                 max_height,
             } => page
                 .image(file, *max_width, *max_height)
+                .ok_or(RenderError::Image { block })?,
+            Block::TextPicture {
+                file,
+                letter,
+                max_height,
+            } => page
+                .text_picture(file, *letter, *max_height)
                 .ok_or(RenderError::Image { block })?,
             Block::Qr { text, module } => {
                 page.qr(text, *module).ok_or(RenderError::Qr { block })?
@@ -325,6 +333,21 @@ impl<'a> Page<'a> {
         Some(())
     }
 
+    fn text_picture(&mut self, file: &[u8], letter: u8, max_height: u16) -> Option<()> {
+        let dot = i32::from(letter.clamp(1, 8));
+        let (w, h) = (LETTER_W as i32 * dot, LETTER_H as i32 * dot);
+        let columns = (self.content() / w).max(1) as u32;
+        let rows = (self.sx(i32::from(max_height)) / h).max(1) as u32;
+        let picture = TextPicture::new(file, columns, rows)?;
+        let x0 = (self.width - picture.columns() as i32 * w) / 2;
+        for (x, y) in picture.dots() {
+            let (x, y) = (x as i32 * dot, y as i32 * dot);
+            self.canvas.fill(x0 + x, self.y + y, dot, dot);
+        }
+        self.y += picture.rows() as i32 * h;
+        Some(())
+    }
+
     fn qr(&mut self, text: &str, module: u8) -> Option<()> {
         let code = qrcode::QrCode::with_error_correction_level(text.as_bytes(), qrcode::EcLevel::M)
             .ok()?;
@@ -385,7 +408,7 @@ fn block_lead(buffer: &Buffer) -> i32 {
 }
 
 /// Cut away clear and nearly white borders.
-fn trim(picture: image::RgbaImage) -> image::RgbaImage {
+pub(crate) fn trim(picture: image::RgbaImage) -> image::RgbaImage {
     let (mut x0, mut y0, mut x1, mut y1) = (u32::MAX, u32::MAX, 0, 0);
     for (x, y, dot) in picture.enumerate_pixels() {
         let [r, g, b, a] = dot.0;

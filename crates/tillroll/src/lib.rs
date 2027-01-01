@@ -28,9 +28,11 @@ mod fonts;
 pub mod network;
 mod receipt;
 mod render;
+mod text_art;
 
 pub use canvas::Bitmap;
 pub use command::{escpos, open_drawer, star, Language};
 pub use fonts::{FontError, Fonts};
 pub use receipt::{Align, Block, Direction, Paper, TextStyle};
 pub use render::{render, RenderError, Rendered};
+pub use text_art::text_picture;
