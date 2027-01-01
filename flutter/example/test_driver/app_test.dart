@@ -8,7 +8,10 @@ import 'package:flutter_driver/flutter_driver.dart';
 Future<void> main() async {
   final driver = await FlutterDriver.connect();
   try {
-    await driver.waitFor(find.text('Drawn'));
+    await driver.waitFor(
+      find.text('Drawn'),
+      timeout: const Duration(seconds: 30),
+    );
     await driver.tap(find.byValueKey('host'));
     await driver.enterText(Platform.environment['PRINTER']!);
     await driver.tap(find.byValueKey('print network'));
@@ -30,7 +33,12 @@ Future<void> main() async {
       await File(shot).writeAsBytes(await driver.screenshot());
     }
   } on Object {
-    stdout.writeln(await driver.getText(find.byValueKey('status')));
+    stdout.writeln(
+      await driver.getText(
+        find.byValueKey('status'),
+        timeout: const Duration(seconds: 10),
+      ),
+    );
     rethrow;
   } finally {
     await driver.close();
