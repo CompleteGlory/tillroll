@@ -1,10 +1,16 @@
 name: tillroll
 description: >-
-  Print receipts from Flutter over USB, network and Bluetooth, with correct
-  Arabic. Writes straight to USB printers on Windows, macOS, Linux and Android.
-version: 0.1.1
+  Print to thermal receipt printers (ESC/POS and Star) over USB, network and
+  Bluetooth, with correct Arabic. For Android, iOS, Windows, macOS and Linux.
+version: 0.1.2
 repository: https://github.com/CompleteGlory/tillroll/tree/main/flutter
 issue_tracker: https://github.com/CompleteGlory/tillroll/issues
+topics:
+  - thermal-printer
+  - esc-pos
+  - receipt
+  - pos
+  - arabic
 
 environment:
   sdk: ^3.12.0

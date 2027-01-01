@@ -8,9 +8,9 @@
   <a href="#licence"><img src="https://img.shields.io/badge/licence-MIT%20or%20Apache%202.0-0f5c46" alt="Licence: MIT or Apache 2.0"></a>
 </p>
 
-Print receipts from Flutter over **USB, network and Bluetooth**. tillroll draws
-the receipt, turns it into a print job and sends it, on phones, tablets and
-desktops.
+Print to thermal receipt printers from Flutter over **USB, network and
+Bluetooth**. tillroll draws the receipt, turns it into an ESC/POS or Star print
+job and sends it, on phones, tablets and desktops.
 
 > **Early version.** Few real printers have been tried, and not every platform
 > and connection below. Test with your own printer before you rely on it.

@@ -1,3 +1,8 @@
+## 0.1.2
+
+Topics and a clearer description, so the package is easier to find. The code is
+unchanged.
+
 ## 0.1.1
 
 A clearer README, with pictures. The code is unchanged.
