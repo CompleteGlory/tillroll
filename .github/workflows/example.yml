@@ -1,0 +1,55 @@
+# Runs the example on Windows and Linux with the ready made files, as an app
+# from pub.dev would use them, and prints a receipt to a stand-in printer.
+name: Example
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - flutter/**
+      - .github/workflows/example.yml
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: 3.50.4
+
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-2022, device: windows }
+          - { os: ubuntu-22.04, device: linux }
+          - { os: ubuntu-22.04-arm, device: linux }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Get Flutter
+        run: |
+          git clone -q --depth 1 -b "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Get what Flutter needs on Linux
+        if: matrix.device == 'linux'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy clang cmake ninja-build pkg-config libgtk-3-dev xvfb
+      - name: Use the ready made files, without Rust
+        run: |
+          sed -i '/^hooks:/,$d' flutter/example/pubspec.yaml
+          cat flutter/example/pubspec.yaml
+          echo "RUSTUP_HOME=$RUNNER_TEMP/no-rust" >> "$GITHUB_ENV"
+          echo "CARGO_HOME=$RUNNER_TEMP/no-rust" >> "$GITHUB_ENV"
+      - name: Run it, print, and build the release app
+        timeout-minutes: 20
+        run: flutter/tool/check_example.sh ${{ matrix.device }}

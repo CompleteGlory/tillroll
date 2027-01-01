@@ -160,67 +160,79 @@ class _PrintPageState extends State<PrintPage> {
       final ready = !_model.busy && _model.receipt != null;
       return Scaffold(
         appBar: AppBar(title: const Text('tillroll')),
-        body: ListView(
-          padding: const EdgeInsets.all(16),
+        // The status stays in sight while the page scrolls.
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(_model.status, key: const ValueKey('status')),
-            const SizedBox(height: 12),
-            SegmentedButton<bool>(
-              segments: const [
-                ButtonSegment(value: true, label: Text('العربية')),
-                ButtonSegment(value: false, label: Text('English')),
-              ],
-              selected: {_model.arabic},
-              onSelectionChanged: ready
-                  ? (choice) => _model.choose(arabic: choice.first)
-                  : null,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+              child: Text(_model.status, key: const ValueKey('status')),
             ),
-            const SizedBox(height: 12),
-            Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 288),
-                child: RawImage(image: _model.preview),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  SegmentedButton<bool>(
+                    segments: const [
+                      ButtonSegment(value: true, label: Text('العربية')),
+                      ButtonSegment(value: false, label: Text('English')),
+                    ],
+                    selected: {_model.arabic},
+                    onSelectionChanged: ready
+                        ? (choice) => _model.choose(arabic: choice.first)
+                        : null,
+                  ),
+                  const SizedBox(height: 12),
+                  Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 288),
+                      child: RawImage(image: _model.preview),
+                    ),
+                  ),
+                  const Divider(height: 32),
+                  TextField(
+                    key: const ValueKey('host'),
+                    controller: _host,
+                    decoration: InputDecoration(
+                      labelText: 'Network printer address',
+                      suffixIcon: IconButton(
+                        key: const ValueKey('print network'),
+                        tooltip: 'Print',
+                        icon: const Icon(Icons.print),
+                        onPressed: ready
+                            ? () => _model.printNetwork(_host.text)
+                            : null,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  OutlinedButton(
+                    key: const ValueKey('find usb'),
+                    onPressed: ready ? _model.findUsb : null,
+                    child: const Text('Find USB printers'),
+                  ),
+                  for (final printer in _model.usb)
+                    ListTile(
+                      title: Text(printer.name),
+                      trailing: const Icon(Icons.print),
+                      onTap: ready ? () => _model.printUsb(printer) : null,
+                    ),
+                  OutlinedButton(
+                    key: const ValueKey('find bluetooth'),
+                    onPressed: ready ? _model.findBluetooth : null,
+                    child: const Text('Find Bluetooth printers'),
+                  ),
+                  for (final printer in _model.bluetooth)
+                    ListTile(
+                      title: Text(printer.name),
+                      trailing: const Icon(Icons.print),
+                      onTap: ready
+                          ? () => _model.printBluetooth(printer)
+                          : null,
+                    ),
+                ],
               ),
             ),
-            const Divider(height: 32),
-            TextField(
-              key: const ValueKey('host'),
-              controller: _host,
-              decoration: InputDecoration(
-                labelText: 'Network printer address',
-                suffixIcon: IconButton(
-                  key: const ValueKey('print network'),
-                  tooltip: 'Print',
-                  icon: const Icon(Icons.print),
-                  onPressed: ready
-                      ? () => _model.printNetwork(_host.text)
-                      : null,
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-            OutlinedButton(
-              key: const ValueKey('find usb'),
-              onPressed: ready ? _model.findUsb : null,
-              child: const Text('Find USB printers'),
-            ),
-            for (final printer in _model.usb)
-              ListTile(
-                title: Text(printer.name),
-                trailing: const Icon(Icons.print),
-                onTap: ready ? () => _model.printUsb(printer) : null,
-              ),
-            OutlinedButton(
-              key: const ValueKey('find bluetooth'),
-              onPressed: ready ? _model.findBluetooth : null,
-              child: const Text('Find Bluetooth printers'),
-            ),
-            for (final printer in _model.bluetooth)
-              ListTile(
-                title: Text(printer.name),
-                trailing: const Icon(Icons.print),
-                onTap: ready ? () => _model.printBluetooth(printer) : null,
-              ),
           ],
         ),
       );
