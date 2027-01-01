@@ -12,7 +12,7 @@ publish = false
 crate-type = ["cdylib"]
 
 [dependencies]
-tillroll = { version = "0.1.0", features = ["cairo", "network"] }
+tillroll = { version = "0.1.1", features = ["cairo", "network"] }
 tillroll-usb = "0.1.0"
 # The crate, the Dart package and the code generator must be one version.
 flutter_rust_bridge = "=2.13.0"
