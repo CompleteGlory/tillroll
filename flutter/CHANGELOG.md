@@ -1,3 +1,8 @@
+## Unreleased
+
+- The example app can pick a photo, or take one with a phone's camera, and print
+  it as ASCII art on a receipt printer.
+
 ## 0.1.6
 
 - Fixed: on an iPhone (iOS), the first print to a network receipt printer could

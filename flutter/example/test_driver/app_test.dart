@@ -1,5 +1,5 @@
-// Prints the Arabic receipt to a network printer, lists the USB printers, and
-// checks the app says so:
+// Prints the Arabic receipt and a photo to a network printer, lists the USB
+// printers, and checks the app says so:
 // PRINTER=127.0.0.1:19100 flutter drive -t test_driver/app.dart
 // STAR=1 as well sends the job in Star's language.
 import 'dart:io';
@@ -28,6 +28,26 @@ Future<void> main() async {
       timeout: const Duration(seconds: 20),
     );
     stdout.writeln('sent');
+    final list = find.byType('ListView');
+    final pick = find.byValueKey('pick photo');
+    await driver.scrollUntilVisible(list, pick, dyScroll: 300);
+    await driver.tap(pick);
+    await driver.waitFor(
+      find.text('Photo drawn'),
+      timeout: const Duration(seconds: 20),
+    );
+    final shot = Platform.environment['SHOT'];
+    if (shot != null) {
+      await File(shot).writeAsBytes(await driver.screenshot());
+    }
+    final print = find.byValueKey('print network');
+    await driver.scrollUntilVisible(list, print, dyScroll: -300);
+    await driver.tap(print);
+    await driver.waitFor(
+      find.text('Sent to the printer'),
+      timeout: const Duration(seconds: 20),
+    );
+    stdout.writeln('photo sent');
     final usb = find.byValueKey('find usb');
     await driver.scrollIntoView(usb);
     await driver.tap(usb);
@@ -36,10 +56,6 @@ Future<void> main() async {
       timeout: const Duration(seconds: 20),
     );
     stdout.writeln('usb listed');
-    final shot = Platform.environment['SHOT'];
-    if (shot != null) {
-      await File(shot).writeAsBytes(await driver.screenshot());
-    }
   } on Object {
     stdout.writeln(
       await driver.getText(

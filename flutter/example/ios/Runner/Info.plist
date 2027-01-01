@@ -75,6 +75,10 @@
 	</dict>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>Prints receipts on your Bluetooth printer.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Prints a photo you take.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Prints a photo you pick.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Prints receipts on your network printer.</string>
 </dict>
