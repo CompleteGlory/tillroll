@@ -58,9 +58,9 @@ let drawn = render(&[Block::text_picture(photo.clone())], &Paper::mm80(), &mut F
 let text = text_picture(&photo, 96);
 ```
 
-It takes a PNG, JPEG, WebP or GIF. A busy background hides the subject, so cut
-it out first and pass a PNG: clear parts stay blank. The crate does not remove
-backgrounds itself.
+It takes a PNG, JPEG, WebP or GIF. A plain
+background is drawn lightly so a face stands out. A busy one, such as leaves or a
+crowd, is printed as it is and can hide the subject, so cut it out first.
 
 ## Choose the right commands
 

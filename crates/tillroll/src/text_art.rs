@@ -79,20 +79,36 @@ impl TextPicture {
             let light = (299 * r + 587 * g + 114 * b) / 1000;
             image::LumaA([(255 - (255 - light) * a / 255) as u8, a as u8])
         });
-        drop(picture);
         let (gw, gh) = (columns * PARTS_X, rows * PARTS_Y);
+        let colours: Vec<[f32; 4]> = image::imageops::resize(
+            &picture,
+            gw as u32,
+            gh as u32,
+            image::imageops::FilterType::Triangle,
+        )
+        .pixels()
+        .map(|p| p.0.map(|c| f32::from(c) / 255.0))
+        .collect();
+        drop(picture);
         let small = image::imageops::resize(
             &flat,
             gw as u32,
             gh as u32,
             image::imageops::FilterType::Triangle,
         );
-        let ink = tones(
+        let solid: Vec<bool> = small.pixels().map(|p| p.0[1] >= 128).collect();
+        let mut ink = tones(
             gw,
             gh,
             small.pixels().map(|p| f32::from(p.0[0]) / 255.0).collect(),
-            &small.pixels().map(|p| p.0[1] >= 128).collect::<Vec<_>>(),
+            &solid,
         );
+        let plain = backdrop(gw, gh, &colours);
+        for (ink, plain) in ink.iter_mut().zip(plain) {
+            if plain {
+                *ink *= BACKDROP;
+            }
+        }
 
         let shapes = LETTERS.map(|(_, dots)| parts(dots));
         let mut letters = Vec::with_capacity(columns * rows);
@@ -229,6 +245,7 @@ fn tones(w: usize, h: usize, mut v: Vec<f32>, solid: &[bool]) -> Vec<f32> {
         })
         .collect();
     let soft = around(w, h, &even, solid, 3, 3);
+    let close = around(w, h, &v, solid, 6, 6);
     (0..v.len())
         .map(|i| {
             if !solid[i] {
@@ -236,10 +253,92 @@ fn tones(w: usize, h: usize, mut v: Vec<f32>, solid: &[bool]) -> Vec<f32> {
             }
             let sharp = (even[i] + 1.1 * (even[i] - soft[i])).clamp(0.0, 1.0);
             // Only square roots: they give the same answer on every system.
-            let dark = 1.0 - sharp;
+            // Eyes, glasses and whiskers are darker than what is around them.
+            let line = (close[i] - v[i] - 0.03).max(0.0) * 2.5;
+            let dark = (1.0 - sharp + line).min(1.0);
+            let dark = ((dark - 0.08) / 0.92).max(0.0);
             dark * dark.sqrt().sqrt() * DARKEST
         })
         .collect()
+}
+
+/// How much of its ink a plain background keeps.
+const BACKDROP: f32 = 0.2;
+
+/// The plain colours that reach the top or the sides of the picture, so they
+/// can be drawn lightly behind a face. Nothing is marked when the background
+/// is busy: a guess there can take the person away with it.
+fn backdrop(w: usize, h: usize, colours: &[[f32; 4]]) -> Vec<bool> {
+    let apart =
+        |a: &[f32; 4], b: &[f32; 4]| (0..3).map(|i| (a[i] - b[i]) * (a[i] - b[i])).sum::<f32>();
+    if w < 8 || h < 8 {
+        return vec![false; w * h];
+    }
+    let side = h * 6 / 10;
+    let edge: Vec<usize> = (0..w)
+        .chain((1..side).flat_map(|y| [y * w, y * w + w - 1]))
+        .collect();
+    let near = 0.13f32;
+    // Something already cut out has no background to fade.
+    if edge.iter().any(|&i| colours[i][3] < 0.5) {
+        return vec![false; w * h];
+    }
+    // Leaves, shelves and crowds differ from one part to the next.
+    let flat = |i: usize| {
+        let (x, y) = (i % w, i / w);
+        let (x2, y2) = (
+            if x + 2 < w { x + 2 } else { x - 2 },
+            if y + 2 < h { y + 2 } else { y - 2 },
+        );
+        let step = 0.08f32;
+        apart(&colours[i], &colours[y * w + x2]) < step * step
+            && apart(&colours[i], &colours[y2 * w + x]) < step * step
+    };
+    let even = edge.iter().filter(|&&i| flat(i)).count();
+    let mut kinds: Vec<([f32; 4], usize)> = Vec::new();
+    for &i in &edge {
+        match kinds
+            .iter_mut()
+            .find(|k| apart(&k.0, &colours[i]) < near * near)
+        {
+            Some(kind) => kind.1 += 1,
+            None => kinds.push((colours[i], 1)),
+        }
+    }
+    kinds.retain(|k| k.1 * 100 >= edge.len() * 5);
+    let known: usize = kinds.iter().map(|k| k.1).sum();
+    if even * 100 < edge.len() * 40 || known * 100 < edge.len() * 80 {
+        return vec![false; w * h];
+    }
+    let plain = |i: usize| {
+        colours[i][3] > 0.5 && kinds.iter().any(|k| apart(&k.0, &colours[i]) < near * near)
+    };
+    let mut found = vec![false; w * h];
+    let mut next = edge;
+    while let Some(i) = next.pop() {
+        if found[i] || !plain(i) {
+            continue;
+        }
+        found[i] = true;
+        let (x, y) = (i % w, i / w);
+        // Two steps, to cross the blurred line between two colours.
+        for (dx, dy) in [
+            (-2i32, 0i32),
+            (-1, 0),
+            (1, 0),
+            (2, 0),
+            (0, -2),
+            (0, -1),
+            (0, 1),
+            (0, 2),
+        ] {
+            let (x, y) = (x as i32 + dx, y as i32 + dy);
+            if x >= 0 && y >= 0 && (x as usize) < w && (y as usize) < h {
+                next.push(y as usize * w + x as usize);
+            }
+        }
+    }
+    found
 }
 
 /// The ink asked for in full black, a little over the darkest character.
@@ -295,5 +394,43 @@ mod tests {
         assert_eq!(dark[0], 0);
         assert!(dark[63] >= 18);
         assert!(dark.windows(2).all(|d| d[1] - d[0] <= 2), "{dark:?}");
+    }
+
+    /// A dark square in the middle of a background drawn by `colour`.
+    fn on(colour: impl Fn(usize, usize) -> [f32; 4]) -> Vec<bool> {
+        let parts: Vec<[f32; 4]> = (0..60 * 60)
+            .map(|i| match (i % 60, i / 60) {
+                (20..40, 20..40) => [0.1, 0.1, 0.1, 1.0],
+                (x, y) => colour(x, y),
+            })
+            .collect();
+        backdrop(60, 60, &parts)
+    }
+
+    #[test]
+    fn a_plain_background_is_found_without_what_stands_in_front() {
+        let stripes = on(|x, _| match x / 15 % 2 {
+            0 => [0.9, 0.5, 0.5, 1.0],
+            _ => [0.9, 0.9, 0.8, 1.0],
+        });
+        for found in [on(|_, _| [0.7, 0.8, 0.9, 1.0]), stripes] {
+            assert!(found[0] && found[59] && found[60 * 50 + 30]);
+            assert!(!found[60 * 30 + 30]);
+        }
+    }
+
+    #[test]
+    fn a_busy_background_is_left_alone() {
+        let found = on(|x, y| {
+            let leaf = ((x * 7 + y * 13) % 5) as f32 / 5.0;
+            [leaf * 0.5, leaf, leaf * 0.3, 1.0]
+        });
+        assert!(!found.contains(&true));
+    }
+
+    #[test]
+    fn a_picture_already_cut_out_is_left_alone() {
+        assert!(!on(|_, _| [0.0; 4]).contains(&true));
+        assert!(!backdrop(4, 4, &[[1.0; 4]; 16]).contains(&true));
     }
 }

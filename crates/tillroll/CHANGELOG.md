@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Photos as ASCII art are clearer: eyes, glasses and other fine lines are drawn
+  darker, and a plain background is drawn lightly. A busy background and a
+  picture already cut out keep their tones.
+
 ## 0.1.2
 
 - Added: `Block::TextPicture` prints a photo drawn with small letters, and
