@@ -4,6 +4,8 @@
 
 - Added: `Block::TextPicture` prints a photo drawn with small letters, and
   `text_picture` gives it as plain characters.
+- Corrected the oldest Rust stated, from 1.88 to 1.89: the drawing library needs
+  it.
 
 ## 0.1.1
 

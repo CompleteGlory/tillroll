@@ -82,6 +82,10 @@ apart or in the wrong order. tillroll draws every line itself and sends a
 picture, so a printer only has to print an image. Arabic and English can share
 a line. (The left side is an illustration, not a photo of a print.)
 
+Why it happens, and how to fix it yourself:
+[Why Arabic prints broken on receipt printers](https://dev.to/completeglory/why-arabic-prints-broken-on-receipt-printers-and-how-to-fix-it-2786)
+(also [on Medium](https://medium.com/@magddevf/why-arabic-prints-broken-on-receipt-printers-and-how-to-fix-it-7a6a0f42d137)).
+
 ![Photos of two real prints: an Arabic receipt with a QR code from a Star TSP100III, and an Arabic label from an Xprinter XP-246B](https://raw.githubusercontent.com/CompleteGlory/tillroll/main/docs/images/printed.jpg)
 
 Both were sent from a Mac by the Rust crates this plugin is built on. The label

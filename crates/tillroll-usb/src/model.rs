@@ -221,7 +221,7 @@ pub fn serial_chip(vid: u16) -> Option<&'static str> {
 /// Whether a device is a printer this crate writes over raw USB, and where.
 /// A printer-class (7) interface with a bulk OUT endpoint wins; otherwise a
 /// vendor-specific (0xFF) one, unless the device is a phone or another kind of
-/// device ([`NOT_PRINTER_CLASSES`], ADB/fastboot). Serial bridges are `None`:
+/// device (`NOT_PRINTER_CLASSES`, ADB/fastboot). Serial bridges are `None`:
 /// they are reached as a serial port. Within a kind, the lowest interface
 /// number and then the lowest alternate setting win.
 pub fn classify(vid: u16, interfaces: &[InterfaceInfo]) -> Option<Route> {
