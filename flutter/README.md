@@ -135,6 +135,18 @@ Bluetooth on iOS, macOS and Windows uses
   app is sandboxed, turn on the `com.apple.security.device.usb`,
   `com.apple.security.device.serial`, `com.apple.security.device.bluetooth` and
   `com.apple.security.network.client` entitlements you need.
+- **Windows:** nothing to add for most apps. If yours was made with an old
+  Flutter and cannot find `tillroll_flutter.dll`, add this to
+  `windows/CMakeLists.txt`, above the line `# Fully re-copy the assets
+  directory`:
+
+  ```cmake
+  set(NATIVE_ASSETS_DIR "${PROJECT_BUILD_DIR}native_assets/windows/")
+  install(DIRECTORY "${NATIVE_ASSETS_DIR}"
+    DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
+    COMPONENT Runtime)
+  ```
+
 - **Linux:** the user needs access to the printer, usually through the `lp`
   group (`dialout` for a serial printer).
 
@@ -146,6 +158,10 @@ so on.
 
 A failed job is **never sent again by itself**, because part of it may already
 be on paper. Ask the person before printing it again.
+
+A job that does not fail was **sent**, which is not proof that it printed. If
+nothing comes out, try the other language first: the Star TSP100III we
+tried printed nothing from ESC/POS, and needed `language: PrinterLanguage.star`.
 
 ## Good to know
 

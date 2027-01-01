@@ -1,3 +1,13 @@
+## 0.1.3
+
+- Fixed: on Windows, a network print could wait for as long as the printer kept
+  the connection open, even after the receipt was sent.
+- A network connection cut in the middle of a large job is now noticed on
+  Windows too.
+- The example app now runs on Linux, and is checked on Windows and Linux.
+- The README has photos of the first real prints, and help for when nothing
+  comes out.
+
 ## 0.1.2
 
 Topics and a clearer description, so the package is easier to find. The code is
