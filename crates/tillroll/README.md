@@ -25,7 +25,8 @@ network::send("192.168.1.50", 9100, &escpos(&drawn.bitmap, true))?;
 ```
 
 - Text, label and value rows, boxes, lines, pictures and QR codes.
-- Photos drawn with small letters, [as below](#a-photo-in-letters).
+- Photos as ASCII art, drawn with small letters,
+  [as below](#print-a-photo-as-ascii-art).
 - 80 mm and 58 mm paper, or any width in dots.
 - ESC/POS and Star graphic commands, and the cash drawer.
 - `drawn.missing` lists characters your fonts do not have.
@@ -38,9 +39,9 @@ network::send("192.168.1.50", 9100, &escpos(&drawn.bitmap, true))?;
 
 For USB, use `tillroll-usb`.
 
-## A photo in letters
+## Print a photo as ASCII art
 
-![A portrait printed on receipt paper, made of small letters](https://raw.githubusercontent.com/CompleteGlory/tillroll/main/docs/images/letters.jpg)
+![A photo of a person printed as ASCII art on a thermal receipt printer](https://raw.githubusercontent.com/CompleteGlory/tillroll/main/docs/images/letters.jpg)
 
 Printed on a Star TSP100III by an early version of this feature, from a photo
 with its background cut out.
@@ -53,7 +54,7 @@ let photo = std::fs::read("photo.png")?;
 // On a receipt
 let drawn = render(&[Block::text_picture(photo.clone())], &Paper::mm80(), &mut Fonts::cairo())?;
 
-// Or as plain characters, 96 to a line
+// Or turn the image to ASCII text, 96 characters to a line
 let text = text_picture(&photo, 96);
 ```
 

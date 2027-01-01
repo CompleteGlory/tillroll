@@ -58,8 +58,8 @@ abstract final class Tillroll {
     );
   }
 
-  /// Turn a PNG, JPEG, WebP or GIF into lines of plain characters, [columns]
-  /// wide (held between 8 and 1,024).
+  /// Turn a PNG, JPEG, WebP or GIF into ASCII art: lines of plain characters,
+  /// [columns] wide (held between 8 and 1,024).
   ///
   /// Show it in a font whose letters are all one width. Clear parts stay
   /// blank, so cut the background out for the clearest result. To print one,

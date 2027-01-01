@@ -23,15 +23,15 @@ Why it happens, and how to fix it yourself:
 [Why Arabic prints broken on receipt printers](https://dev.to/completeglory/why-arabic-prints-broken-on-receipt-printers-and-how-to-fix-it-2786)
 (also [on Medium](https://medium.com/@magddevf/why-arabic-prints-broken-on-receipt-printers-and-how-to-fix-it-7a6a0f42d137)).
 
-It can also print a photo, drawn with small letters:
+It can also print a photo as ASCII art, drawn with small letters:
 
-![A portrait printed on receipt paper, made of small letters](docs/images/letters.jpg)
+![A photo of a person printed as ASCII art on a thermal receipt printer](docs/images/letters.jpg)
 
 <sup>Printed on a Star TSP100III by an early version of this feature, from a
 photo with its background cut out.</sup>
 
-See how in [Flutter](flutter#a-photo-in-letters) or
-[Rust](crates/tillroll#a-photo-in-letters).
+See how in [Flutter](flutter#print-a-photo-as-ascii-art) or
+[Rust](crates/tillroll#print-a-photo-as-ascii-art).
 
 **Early version.** Few real printers have been tried so far: see
 [the list](#printers-tried).

@@ -1,7 +1,7 @@
 ## 0.1.4
 
-- Added: `ReceiptTextPicture` prints a photo drawn with small letters, and
-  `Tillroll.textPicture` gives it as plain characters.
+- Added: `ReceiptTextPicture` prints a photo as ASCII art, drawn with small
+  letters, and `Tillroll.textPicture` turns an image to ASCII text.
 - Fixed: on a Mac, the list of USB printers no longer shows Bluetooth speakers
   and earbuds.
 - The example app can print on Star printers.

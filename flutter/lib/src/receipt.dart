@@ -107,8 +107,8 @@ class ReceiptImage extends ReceiptBlock {
   final int maxHeight;
 }
 
-/// A picture drawn with small letters, as wide as the paper allows. Made for
-/// photos: clear parts stay blank, so cut the background out first.
+/// A picture as ASCII art, drawn with small letters, as wide as the paper
+/// allows. Made for photos: clear parts stay blank, so cut the background out first.
 class ReceiptTextPicture extends ReceiptBlock {
   const ReceiptTextPicture(this.file, {this.letter = 1, this.maxHeight = 1600});
 
