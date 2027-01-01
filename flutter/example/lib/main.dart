@@ -1,7 +1,8 @@
 import 'dart:async';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tillroll/tillroll.dart';
 
@@ -50,7 +51,15 @@ const _english = [
 
 /// What the page shows and does.
 class PrintModel extends ChangeNotifier {
+  final _picker = ImagePicker();
+
+  /// False on a computer: the picker only opens a phone's camera.
+  late final bool hasCamera = _picker.supportsImageSource(ImageSource.camera);
+
   bool arabic = true;
+
+  /// A photo is drawn in place of the receipt.
+  bool showsPhoto = false;
   PrinterLanguage language = PrinterLanguage.escPos;
   ReceiptImageData? receipt;
   ui.Image? preview;
@@ -59,9 +68,15 @@ class PrintModel extends ChangeNotifier {
   String status = 'Ready';
   bool busy = false;
 
-  Future<void> draw() => _run('Drawn', () async {
+  Future<void> draw() => _show('Drawn', arabic ? _arabic : _english);
+
+  Future<void> _show(
+    String done,
+    List<ReceiptBlock> blocks, {
+    bool photo = false,
+  }) => _run(done, () async {
     final drawn = await Tillroll.render(
-      arabic ? _arabic : _english,
+      blocks,
       paper: Paper.mm80(rightToLeft: arabic),
     );
     final image = Completer<ui.Image>();
@@ -72,13 +87,34 @@ class PrintModel extends ChangeNotifier {
       ui.PixelFormat.rgba8888,
       image.complete,
     );
-    receipt = drawn;
     preview = await image.future;
+    receipt = drawn;
+    showsPhoto = photo;
   });
 
   Future<void> choose({required bool arabic}) {
     this.arabic = arabic;
     return draw();
+  }
+
+  /// Draw a photo as ASCII art. tillroll gets the file as it is, and turns a
+  /// sideways one upright.
+  Future<void> usePhoto(ImageSource source) async {
+    final XFile? file;
+    try {
+      file = await _picker.pickImage(
+        source: source,
+        requestFullMetadata: false,
+      );
+    } on PlatformException catch (e) {
+      // The person said no to the camera, for example.
+      status = 'Failed: ${e.code}';
+      notifyListeners();
+      return;
+    }
+    if (file == null) return;
+    final picture = ReceiptTextPicture(await file.readAsBytes());
+    await _show('Photo drawn', [picture], photo: true);
   }
 
   /// The commands the printer understands.
@@ -184,10 +220,36 @@ class _PrintPageState extends State<PrintPage> {
                       ButtonSegment(value: true, label: Text('العربية')),
                       ButtonSegment(value: false, label: Text('English')),
                     ],
-                    selected: {_model.arabic},
+                    // A photo is neither.
+                    emptySelectionAllowed: _model.showsPhoto,
+                    selected: {if (!_model.showsPhoto) _model.arabic},
                     onSelectionChanged: ready
                         ? (choice) => _model.choose(arabic: choice.first)
                         : null,
+                  ),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      OutlinedButton.icon(
+                        key: const ValueKey('pick photo'),
+                        onPressed: ready
+                            ? () => _model.usePhoto(ImageSource.gallery)
+                            : null,
+                        icon: const Icon(Icons.photo_library),
+                        label: const Text('Pick a photo'),
+                      ),
+                      if (_model.hasCamera)
+                        OutlinedButton.icon(
+                          onPressed: ready
+                              ? () => _model.usePhoto(ImageSource.camera)
+                              : null,
+                          icon: const Icon(Icons.photo_camera),
+                          label: const Text('Take a photo'),
+                        ),
+                    ],
                   ),
                   const SizedBox(height: 12),
                   Center(

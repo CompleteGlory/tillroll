@@ -29,8 +29,9 @@ run=()
 PRINTER=127.0.0.1:19100 ${run[@]+"${run[@]}"} flutter drive -d "$device" \
   --driver test_driver/app_test.dart -t test_driver/app.dart
 cat "$work/printer.log"
-# A drawn receipt is tens of thousands of bytes, so a short job is a broken one.
-awk '$1 == "printed" && $2 > 10000 { ok = 1 } END { exit !ok }' "$work/printer.log"
+# The receipt, then the photo. Each is tens of thousands of bytes when drawn, so
+# a short job is a broken one.
+awk '$1 == "printed" && $2 > 10000 { n++ } END { exit n != 2 }' "$work/printer.log"
 
 flutter build "$device" --release
 
