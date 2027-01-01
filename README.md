@@ -20,7 +20,8 @@ draws each receipt itself, so Arabic comes out joined and in the right order.
 <sup>The left side is an illustration of a common fault, not a photo of a print.</sup>
 
 Why it happens, and how to fix it yourself:
-[Why Arabic prints broken on receipt printers](https://dev.to/completeglory/why-arabic-prints-broken-on-receipt-printers-and-how-to-fix-it-2786).
+[Why Arabic prints broken on receipt printers](https://dev.to/completeglory/why-arabic-prints-broken-on-receipt-printers-and-how-to-fix-it-2786)
+(also [on Medium](https://medium.com/@magddevf/why-arabic-prints-broken-on-receipt-printers-and-how-to-fix-it-7a6a0f42d137)).
 
 **Early version.** Few real printers have been tried so far: see
 [the list](#printers-tried).
