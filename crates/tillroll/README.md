@@ -25,9 +25,7 @@ network::send("192.168.1.50", 9100, &escpos(&drawn.bitmap, true))?;
 ```
 
 - Text, label and value rows, boxes, lines, pictures and QR codes.
-- Photos drawn with small letters, on a receipt (`Block::text_picture`) or as
-  plain characters (`text_picture`). Cut a busy background out first: clear
-  parts stay blank.
+- Photos drawn with small letters, [as below](#a-photo-in-letters).
 - 80 mm and 58 mm paper, or any width in dots.
 - ESC/POS and Star graphic commands, and the cash drawer.
 - `drawn.missing` lists characters your fonts do not have.
@@ -39,6 +37,29 @@ network::send("192.168.1.50", 9100, &escpos(&drawn.bitmap, true))?;
 | `network` | Sending to a printer on port 9100, not encrypted |
 
 For USB, use `tillroll-usb`.
+
+## A photo in letters
+
+![A portrait printed on receipt paper, made of small letters](https://raw.githubusercontent.com/CompleteGlory/tillroll/main/docs/images/letters.jpg)
+
+Printed on a Star TSP100III by an early version of this feature, from a photo
+with its background cut out.
+
+```rust,ignore
+use tillroll::{render, text_picture, Block, Fonts, Paper};
+
+let photo = std::fs::read("photo.png")?;
+
+// On a receipt
+let drawn = render(&[Block::text_picture(photo.clone())], &Paper::mm80(), &mut Fonts::cairo())?;
+
+// Or as plain characters, 96 to a line
+let text = text_picture(&photo, 96);
+```
+
+It takes a PNG, JPEG, WebP or GIF. A busy background hides the subject, so cut
+it out first and pass a PNG: clear parts stay blank. The crate does not remove
+backgrounds itself.
 
 ## Choose the right commands
 
