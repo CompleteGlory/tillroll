@@ -1,7 +1,7 @@
 [package]
 name = "tillroll"
 description = "Draw receipts with correct Arabic and turn them into ESC/POS or Star print jobs"
-version.workspace = true
+version = "0.1.1"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true

@@ -1,0 +1,13 @@
+# Changelog
+
+## 0.1.1
+
+- Fixed: on Windows, `network::send` could wait for as long as the printer kept
+  the connection open.
+- A large job is handed over in small pieces, so a connection cut in the middle
+  is noticed on Windows too.
+- Printed on a first real receipt printer, a Star TSP100III.
+
+## 0.1.0
+
+- First version.

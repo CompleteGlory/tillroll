@@ -1,7 +1,7 @@
 # tillroll-usb
 
-> **Not yet tested on real printers.** This is an early version. Try it with
-> your own printer before you rely on it.
+> **Early version.** It has printed on one real printer, a USB label printer
+> (Xprinter XP-246B) on a Mac. Try yours before you rely on it.
 
 Find USB receipt printers and write to them on Windows, macOS and Linux. The
 bytes are sent unchanged, so any printer language works.

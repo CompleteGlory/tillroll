@@ -2,6 +2,8 @@
 //
 //   cargo run -p tillroll --all-features --example receipt -- docs/images
 //   swift docs/brand/render.swift            (or with names: banner logo)
+//
+// The photos of real prints in docs/brand/photos are cropped, not retouched.
 import AppKit
 import WebKit
 
@@ -11,6 +13,7 @@ let images = brand.deletingLastPathComponent().appendingPathComponent("images")
 let pages: [(String, CGFloat, CGFloat, CGFloat)] = [
   ("banner.html", 1280, 520, 2), ("arabic.html", 1280, 430, 2),
   ("social.html", 1280, 640, 1), ("logo.svg", 512, 512, 1),
+  ("printed.html", 1280, 720, 1.5),
 ]
 
 final class Renderer: NSObject, WKNavigationDelegate {
@@ -48,8 +51,10 @@ final class Renderer: NSObject, WKNavigationDelegate {
       NSGraphicsContext.current!.imageInterpolation = .high
       image.draw(in: NSRect(x: 0, y: 0, width: width * scale, height: height * scale))
       NSGraphicsContext.current!.flushGraphics()
-      let name = page.split(separator: ".")[0] + ".png"
-      try! bitmap.representation(using: .png, properties: [:])!
+      // Photos are far smaller as JPEG.
+      let photo = page == "printed.html"
+      let name = page.split(separator: ".")[0] + (photo ? ".jpg" : ".png")
+      try! bitmap.representation(using: photo ? .jpeg : .png, properties: [.compressionFactor: 0.86])!
         .write(to: images.appendingPathComponent(String(name)))
       print(name)
       self.next()

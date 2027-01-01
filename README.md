@@ -15,7 +15,8 @@ draws each receipt itself, so Arabic comes out joined and in the right order.
 
 <sup>The left side is an illustration of a common fault, not a photo of a print.</sup>
 
-**Early version.** Few real printers have been tried so far.
+**Early version.** Few real printers have been tried so far: see
+[the list](#printers-tried).
 
 ## Start here
 
@@ -26,6 +27,18 @@ draws each receipt itself, so Arabic comes out joined and in the right order.
 | [`tillroll-usb`](crates/tillroll-usb) | Find USB printers and write to them | `cargo add tillroll-usb` |
 
 How it works, and why, is in [`docs/design.md`](docs/design.md).
+
+## Printers tried
+
+![Photos of two real prints: an Arabic receipt with a QR code from a Star TSP100III, and an Arabic label from an Xprinter XP-246B](docs/images/printed.jpg)
+
+| Printer | Connection | Commands | Result |
+|---|---|---|---|
+| Star TSP100III | Network, from a Mac | `star` | Printed an Arabic receipt |
+| Xprinter XP-246B (labels) | USB, from a Mac | TSPL2, written by hand | Printed an Arabic label |
+
+If yours works, or does not, please
+[open an issue](https://github.com/CompleteGlory/tillroll/issues) with its model.
 
 ## Working on it
 

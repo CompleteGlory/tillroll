@@ -78,6 +78,12 @@ apart or in the wrong order. tillroll draws every line itself and sends a
 picture, so a printer only has to print an image. Arabic and English can share
 a line. (The left side is an illustration, not a photo of a print.)
 
+![Photos of two real prints: an Arabic receipt with a QR code from a Star TSP100III, and an Arabic label from an Xprinter XP-246B](https://raw.githubusercontent.com/CompleteGlory/tillroll/main/docs/images/printed.jpg)
+
+Both were sent from a Mac by the Rust crates this plugin is built on. The label
+printer's commands were written by hand: tillroll makes receipt jobs, not label
+jobs. See [the printers tried](https://github.com/CompleteGlory/tillroll#printers-tried).
+
 ## What goes on a receipt
 
 | Block | What it prints |

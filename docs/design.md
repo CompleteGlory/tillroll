@@ -7,8 +7,9 @@
 - **Rust crates** (`crates/tillroll-usb`, `crates/tillroll`): written and tested.
 - **Flutter plugin** (`flutter/`): written, with Dart tests.
 - **Example app** (`flutter/example/`): run on a Mac, an iPhone simulator and an Android emulator. All three drew the Arabic receipt and sent identical bytes to a stand in network printer. `test_driver/app_test.dart` repeats this check.
-- **Ready made files**: released as `native-v0.1.0` and pinned in the plugin. With Rust hidden, the example ran on a Mac and built for Android and iPhone. The Windows and Linux files have been built but never run.
-- **Not done**: a recorded real printer test for each platform and connection (AC-8), a run on a real iPhone, and Windows and Linux app builds.
+- **Ready made files**: released as `native-v0.1.0` and pinned in the plugin. With Rust hidden, the example ran on a Mac and built for Android and iPhone. On GitHub, the example runs and prints to a stand in printer on Linux (Intel and ARM). On Windows it draws, but network printing in `native-v0.1.0` can wait for ever; the fix is in crate 0.1.1 and needs new files.
+- **Real printers**: an Arabic receipt on a Star TSP100III over the network and an Arabic label on an Xprinter XP-246B over USB, both from a Mac with the Rust crates.
+- **Not done**: a real printer test for every other platform and connection, and from the plugin (AC-8), and a run on a real iPhone.
 
 ## Summary
 
@@ -98,7 +99,7 @@ One risk is kept on purpose: with two printers of the same model and no serial n
 
 ## Still to do
 
-1. Print on real printers and fill in a table of what was tested (AC-8).
-2. Build and run the example on Windows and Linux.
+1. Print on more real printers and add them to the table in the README (AC-8).
+2. Release new ready made files, so the example passes on Windows.
 
 Text sent as printer commands, barcodes, printer status, network search and Bluetooth on Linux are left out of the first version.

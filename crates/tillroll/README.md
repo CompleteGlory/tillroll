@@ -1,7 +1,7 @@
 # tillroll
 
-> **Not yet tested on real printers.** This is an early version. Try it with
-> your own printer before you rely on it.
+> **Early version.** Few real printers have been tried. Try yours before you
+> rely on it.
 
 Draw a receipt as an image and turn it into a print job.
 
@@ -36,6 +36,23 @@ network::send("192.168.1.50", 9100, &escpos(&drawn.bitmap, true))?;
 | `network` | Sending to a printer on port 9100, not encrypted |
 
 For USB, use `tillroll-usb`.
+
+## Choose the right commands
+
+Most receipt printers take `escpos`. The Star TSP100 family takes `star`.
+
+With the wrong one, sending still succeeds and nothing prints: a printer does
+not say that it did not understand. `Ok` means the job was sent, not that it is
+on paper.
+
+## Printers tried
+
+![Photos of two real prints: an Arabic receipt with a QR code from a Star TSP100III, and an Arabic label from an Xprinter XP-246B](https://raw.githubusercontent.com/CompleteGlory/tillroll/main/docs/images/printed.jpg)
+
+| Printer | Connection | Commands | Result |
+|---|---|---|---|
+| Star TSP100III | Network, from a Mac | `star` | Printed an Arabic receipt |
+| Xprinter XP-246B (labels) | USB, from a Mac | TSPL2, written by hand | Printed an Arabic label |
 
 Licensed under MIT or Apache-2.0, as you prefer. Cairo has its own licence, in
 `fonts/OFL.txt`.

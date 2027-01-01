@@ -52,8 +52,11 @@ impl NetworkError {
     }
 }
 
-/// Send `bytes`, unchanged, to the printer at `host`. Blocks until it has
-/// taken them all.
+/// Send `bytes`, unchanged, to the printer at `host`.
+///
+/// `Ok` means the whole job was handed to the connection. The last of it may
+/// still be on its way, and a printer that does not know the commands prints
+/// nothing and does not say so.
 ///
 /// Connecting is tried three times, because a printer finishing another job
 /// can refuse the first. The data is written once, so nothing prints twice.
