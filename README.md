@@ -42,8 +42,9 @@ How it works, and why, is in [`docs/design.md`](docs/design.md).
 
 | Printer | Connection | Commands | Result |
 |---|---|---|---|
-| Star TSP100III | Network, from a Mac | `star` | Printed an Arabic receipt |
-| Xprinter XP-246B (labels) | USB, from a Mac | TSPL2, written by hand | Printed an Arabic label |
+| Star TSP100III | Network, from a Mac, with the Rust crate | `star` | Printed an Arabic receipt |
+| Star TSP100III | Network, from a Mac, with the Flutter plugin | `star` | Printed an Arabic receipt |
+| Xprinter XP-246B (labels) | USB, from a Mac, with the Rust crates | TSPL2, written by hand | Printed an Arabic label |
 
 If yours works, or does not, please
 [open an issue](https://github.com/CompleteGlory/tillroll/issues) with its model.
