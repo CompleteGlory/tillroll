@@ -108,6 +108,11 @@ drawer plugged into the printer.
 
 ### A photo in letters
 
+![A portrait printed on receipt paper, made of small letters](https://raw.githubusercontent.com/CompleteGlory/tillroll/main/docs/images/letters.jpg)
+
+Printed on a Star TSP100III by an early version of this feature, from a photo with
+its background cut out.
+
 ```dart
 final receipt = await Tillroll.render([ReceiptTextPicture(photo)]);
 
