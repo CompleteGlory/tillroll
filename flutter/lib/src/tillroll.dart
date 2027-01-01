@@ -20,6 +20,7 @@ abstract final class Tillroll {
   static final _jobs = JobQueue();
   static final _usb = platformUsb();
   static final _bluetooth = BluetoothLink(platformBluetooth());
+  static final _localNetwork = LocalNetworkAccess();
   static Future<native.FontSet>? _fonts;
 
   // Drawing
@@ -124,7 +125,7 @@ abstract final class Tillroll {
   /// The connection is not encrypted: use it only on a network you trust.
   ///
   /// The first time on an iPhone, the system asks the person to allow local
-  /// network access. This waits up to a minute for the answer.
+  /// network access. This keeps trying for up to 30 seconds while they answer.
   static Future<void> sendNetwork(
     String host,
     Uint8List bytes, {
@@ -135,7 +136,7 @@ abstract final class Tillroll {
     }
     return _jobs.run(
       'net $host:$port',
-      () => sendPastPrompt(
+      () => _localNetwork.send(
         () => callNative(
           () => native.networkSend(host: host, port: port, bytes: bytes),
         ),

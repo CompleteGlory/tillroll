@@ -158,9 +158,10 @@ Bluetooth on iOS, macOS and Windows uses
   `requestBluetoothPermission` before the first print.
 - **iOS:** add `NSBluetoothAlwaysUsageDescription` and
   `NSLocalNetworkUsageDescription` to `Info.plist`. The iPhone asks for local
-  network access at the first network print; tillroll waits for the answer, then
-  prints. If the person says no, printing fails with `unreachable` until they
-  turn it on in Settings, under Privacy & Security, Local Network.
+  network access at the first network print; tillroll keeps
+  trying for 30 seconds and prints once the person allows it. If they say no,
+  printing fails with `unreachable` until they turn it on in Settings, under
+  Privacy & Security, Local Network.
 - **macOS:** add `NSBluetoothAlwaysUsageDescription` to `Info.plist`. If your
   app is sandboxed, turn on the `com.apple.security.device.usb`,
   `com.apple.security.device.serial`, `com.apple.security.device.bluetooth` and

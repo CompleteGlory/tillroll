@@ -1,81 +1,91 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tillroll/src/local_network.dart';
 import 'package:tillroll/tillroll.dart';
 
-const _on = AppLifecycleState.resumed;
-const _asking = AppLifecycleState.inactive;
+const _refused = TillrollException(
+  TillrollReason.unreachable,
+  'the printer could not be reached: No route to host (os error 65)',
+);
 
 void main() {
+  setUp(() => debugDefaultTargetPlatformOverride = TargetPlatform.iOS);
   tearDown(() => debugDefaultTargetPlatformOverride = null);
 
-  /// Sends with [fails] failures first, while the app goes through [states]
-  /// and stays in the last one. Gives the number of tries and the failure.
-  Future<(int, TillrollReason?)> send({
+  LocalNetworkAccess access({
+    Duration patience = const Duration(seconds: 30),
+    bool Function()? inFront,
+  }) => LocalNetworkAccess(
+    pause: Duration.zero,
+    patience: patience,
+    inFront: inFront ?? () => true,
+  );
+
+  /// Sends with [fails] failures first. Gives the number of tries and how it
+  /// ended.
+  Future<(int, TillrollReason?)> send(
+    LocalNetworkAccess access, {
     required int fails,
-    required List<AppLifecycleState?> states,
-    TillrollReason reason = TillrollReason.unreachable,
-    TargetPlatform platform = TargetPlatform.iOS,
+    TillrollException failure = _refused,
   }) async {
-    debugDefaultTargetPlatformOverride = platform;
     var tries = 0;
-    var looks = 0;
     try {
-      await sendPastPrompt(
-        () async {
-          if (++tries <= fails) throw TillrollException(reason);
-        },
-        state: () =>
-            states[looks < states.length ? looks++ : states.length - 1],
-        step: Duration.zero,
-      );
+      await access.send(() async {
+        if (++tries <= fails) throw failure;
+      });
       return (tries, null);
     } on TillrollException catch (e) {
       return (tries, e.reason);
     }
   }
 
+  const unreachable = TillrollReason.unreachable;
+
   test('a print that works is sent once', () async {
-    expect(await send(fails: 0, states: [_on]), (1, null));
+    expect(await send(access(), fails: 0), (1, null));
   });
 
-  test('waits for the answer, then prints', () async {
-    final states = [_on, _asking, _asking, _on];
-    expect(await send(fails: 1, states: states), (2, null));
-    expect(await send(fails: 3, states: states), (4, null));
+  test('keeps trying until the person allows it, then prints once', () async {
+    expect(await send(access(), fails: 8), (9, null));
   });
 
-  test('a no still fails as unreachable', () async {
-    final sent = await send(fails: 99, states: [_asking, _on]);
-    expect(sent, (5, TillrollReason.unreachable));
+  test('a no fails as unreachable, and the next print does not wait', () async {
+    final phone = access(patience: Duration.zero);
+    expect(await send(phone, fails: 99), (1, unreachable));
+    expect(await send(phone, fails: 99), (1, unreachable));
+    expect(await send(phone, fails: 0), (1, null));
   });
 
-  test('a printer that is off fails at once when nothing was asked', () async {
-    final sent = await send(fails: 99, states: [_on]);
-    expect(sent, (1, TillrollReason.unreachable));
+  test('does not wait once a print has worked', () async {
+    final phone = access();
+    await send(phone, fails: 0);
+    expect(await send(phone, fails: 1), (1, unreachable));
   });
 
-  test('gives up when the person leaves the app or never answers', () async {
-    for (final last in [AppLifecycleState.paused, _asking, null]) {
-      final sent = await send(fails: 1, states: [_asking, last]);
-      expect(sent, (1, TillrollReason.unreachable));
+  test('a printer that is off fails without more tries', () async {
+    for (final why in ['connection timed out', 'Host is down (os error 64)']) {
+      final failure = TillrollException(unreachable, why);
+      final sent = await send(access(), fails: 1, failure: failure);
+      expect(sent, (1, unreachable));
     }
+  });
+
+  test('stops when the person leaves the app', () async {
+    var looks = 0;
+    final phone = access(inFront: () => ++looks < 3);
+    expect(await send(phone, fails: 99), (3, unreachable));
   });
 
   test('a job that may be on paper is never sent again', () async {
     for (final reason in [TillrollReason.io, TillrollReason.timeout]) {
-      final states = [_asking, _on];
-      expect(await send(fails: 1, states: states, reason: reason), (1, reason));
+      final failure = TillrollException(reason, 'os error 65');
+      final sent = await send(access(), fails: 1, failure: failure);
+      expect(sent, (1, reason));
     }
   });
 
   test('other systems do not wait', () async {
-    final sent = await send(
-      fails: 1,
-      states: [_asking, _on],
-      platform: TargetPlatform.android,
-    );
-    expect(sent, (1, TillrollReason.unreachable));
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    expect(await send(access(), fails: 1), (1, unreachable));
   });
 }
