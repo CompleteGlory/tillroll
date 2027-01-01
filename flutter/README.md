@@ -91,7 +91,8 @@ Why it happens, and how to fix it yourself:
 Both were sent from a Mac by the Rust crates this plugin is built on. The label
 printer's commands were written by hand: tillroll makes receipt jobs, not label
 jobs. The plugin itself has since printed an Arabic receipt on the same Star,
-over the network from a Mac, and a receipt over Wi-Fi from an iPhone. See
+over the network from a Mac, and a receipt
+and a photo as ASCII art over Wi-Fi from an iPhone. See
 [the printers tried](https://github.com/CompleteGlory/tillroll#printers-tried).
 
 ## What goes on a receipt

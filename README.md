@@ -54,7 +54,7 @@ How it works, and why, is in [`docs/design.md`](docs/design.md).
 |---|---|---|---|
 | Star TSP100III | Network, from a Mac, with the Rust crate | `star` | Printed an Arabic receipt |
 | Star TSP100III | Network, from a Mac, with the Flutter plugin | `star` | Printed an Arabic receipt |
-| Star TSP100III | Network (Wi-Fi), from an iPhone 11, with the Flutter plugin | `star` | Printed a receipt |
+| Star TSP100III | Network (Wi-Fi), from an iPhone 11, with the Flutter plugin | `star` | Printed a receipt and a photo as ASCII art |
 | Xprinter XP-246B (labels) | USB, from a Mac, with the Rust crates | TSPL2, written by hand | Printed an Arabic label |
 
 If yours works, or does not, please
