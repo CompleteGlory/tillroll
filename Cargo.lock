@@ -1135,6 +1135,8 @@ dependencies = [
 name = "tillroll-usb"
 version = "0.1.0"
 dependencies = [
+ "core-foundation",
+ "io-kit-sys",
  "libc",
  "nusb",
  "thiserror",

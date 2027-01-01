@@ -21,6 +21,11 @@ thiserror = "2"
 libc = "0.2"
 nusb = "0.2.9"
 
+# macOS: which serial ports belong to a USB device. nusb brings both already.
+[target.'cfg(target_os = "macos")'.dependencies]
+core-foundation = "0.10"
+io-kit-sys = "0.5"
+
 # Windows: the inbox usbprint.sys interface, COM ports and the spooler, all
 # through Win32 (no vendor driver needed).
 [target.'cfg(windows)'.dependencies]
