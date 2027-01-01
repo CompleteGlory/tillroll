@@ -49,6 +49,25 @@ fn a_printer_that_talks_back_still_prints() {
     assert!(begun.elapsed() < Duration::from_secs(10));
 }
 
+/// Windows got stuck here until the printer closed the connection.
+#[test]
+fn a_printer_that_never_hangs_up_does_not_hold_the_app() {
+    let (l, port) = printer();
+    let (done, wait) = std::sync::mpsc::channel::<()>();
+    let got = thread::spawn(move || {
+        let (mut s, _) = l.accept().unwrap();
+        let mut all = Vec::new();
+        s.read_to_end(&mut all).unwrap();
+        // Keep the connection open until the sender is done.
+        wait.recv_timeout(Duration::from_secs(5))
+            .map(|()| all)
+            .expect("send waited for the printer to hang up")
+    });
+    send("127.0.0.1", port, b"job").unwrap();
+    done.send(()).unwrap();
+    assert_eq!(got.join().unwrap(), b"job");
+}
+
 #[test]
 fn a_printer_that_is_off_is_unreachable() {
     let (l, port) = printer();
