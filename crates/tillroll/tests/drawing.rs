@@ -233,3 +233,66 @@ fn proof() {
             .unwrap();
     }
 }
+
+#[test]
+fn a_text_picture_is_dark_where_the_picture_is() {
+    // Black on the left, white on the right, inside a black frame.
+    let file = png(200, 100, |x, y| {
+        !(100..197).contains(&x) || !(3..97).contains(&y)
+    });
+    let b = draw(&[Block::text_picture(file)], &Paper::mm80()).bitmap;
+    let ink = |x0: u32, x1: u32| {
+        (60..b.height() - 60)
+            .flat_map(|y| (x0..x1).map(move |x| (x, y)))
+            .filter(|(x, y)| b.is_black(*x, *y))
+            .count()
+    };
+    assert!(ink(40, 240) > 10 * ink(320, 520).max(1));
+}
+
+#[test]
+fn a_text_picture_fits_every_paper_and_letter_size() {
+    let tall = png(40, 400, |x, y| (x + y) % 7 < 3);
+    for width in [64, 384, 576] {
+        for letter in [0, 1, 2, 8, 255] {
+            let block = Block::TextPicture {
+                file: tall.clone(),
+                letter,
+                max_height: 300,
+            };
+            let b = draw(&[block], &Paper::new(width)).bitmap;
+            let (left, right) = self::ink(&b);
+            assert!(left > 0 && right < width, "{width} {letter}");
+            assert!(b.height() <= 300 + 60, "{width} {letter} {}", b.height());
+        }
+    }
+}
+
+#[test]
+fn a_picture_as_plain_text() {
+    let file = png(300, 300, |x, y| x.abs_diff(150) + y.abs_diff(150) < 140);
+    let text = tillroll::text_picture(&file, 40).unwrap();
+    assert!(text.lines().all(|line| line.chars().count() <= 40));
+    assert!((20..=26).contains(&text.lines().count()));
+    assert!(text.is_ascii());
+    assert_eq!(text, tillroll::text_picture(&file, 40).unwrap());
+    assert_eq!(tillroll::text_picture(b"not an image", 40), None);
+    // One flat tone, a single dot and a clear picture are still pictures.
+    for odd in [
+        png(50, 50, |_, _| true),
+        png(1, 1, |_, _| true),
+        png(9, 9, |_, _| false),
+    ] {
+        assert!(tillroll::text_picture(&odd, 8).is_some());
+    }
+}
+
+#[test]
+fn a_damaged_text_picture_is_an_error() {
+    let drawn = render(
+        &[Block::text_picture(b"not an image".to_vec())],
+        &Paper::mm80(),
+        &mut Fonts::cairo(),
+    );
+    assert_eq!(drawn.unwrap_err(), RenderError::Image { block: 0 });
+}

@@ -135,6 +135,17 @@ pub enum Block {
         max_width: u16,
         max_height: u16,
     },
+    /// A picture drawn with small letters, as wide as the paper allows. Made
+    /// for photos: clear parts stay blank, so cut the background out first.
+    TextPicture {
+        /// A PNG, JPEG, WebP or GIF. Blank borders are trimmed.
+        file: Vec<u8>,
+        /// 1 is the smallest letter and the clearest picture, 4 by 7 dots; 2
+        /// doubles it, and so on up to 8. Not scaled to the paper.
+        letter: u8,
+        /// The picture gets narrower to fit.
+        max_height: u16,
+    },
     /// A QR code with `module` dots to each square, less if it would not fit.
     Qr {
         text: String,
@@ -162,6 +173,15 @@ impl Block {
         Block::Boxed {
             text: text.into(),
             style,
+        }
+    }
+
+    /// The smallest letters, and up to about 20 cm of paper.
+    pub fn text_picture(file: impl Into<Vec<u8>>) -> Self {
+        Block::TextPicture {
+            file: file.into(),
+            letter: 1,
+            max_height: 1600,
         }
     }
 

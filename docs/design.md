@@ -61,7 +61,7 @@ The package stores nothing. The app saves the printer id as text.
 | `PrinterId` | platform, kind, vendor id, product id, serial, path hint | Text form starts with `usb1`. A later format gets a new tag. |
 | `BluetoothPrinter` | `address`, `name` | Paired devices that look like printers. On iOS the address is an id made by that device, so it cannot be shared between devices. |
 | `Paper` | width in dots, direction, default font | Width is limited to 64 to 4096 |
-| `Receipt` | an ordered list of blocks | Text, Row (label and value), Rule, Gap, Box, Image, QR |
+| `Receipt` | an ordered list of blocks | Text, Row (label and value), Rule, Gap, Box, Image, TextPicture, QR |
 | `Bitmap` | width, rows, bytes | One bit per dot, 1 is black, leftmost dot is the high bit |
 
 ## Platform support planned for the first release

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Added: `Block::TextPicture` prints a photo drawn with small letters, and
+  `text_picture` gives it as plain characters.
+
 ## 0.1.1
 
 - Fixed: on Windows, `network::send` could wait for as long as the printer kept

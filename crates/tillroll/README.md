@@ -25,6 +25,9 @@ network::send("192.168.1.50", 9100, &escpos(&drawn.bitmap, true))?;
 ```
 
 - Text, label and value rows, boxes, lines, pictures and QR codes.
+- Photos drawn with small letters, on a receipt (`Block::text_picture`) or as
+  plain characters (`text_picture`). Cut a busy background out first: clear
+  parts stay blank.
 - 80 mm and 58 mm paper, or any width in dots.
 - ESC/POS and Star graphic commands, and the cash drawer.
 - `drawn.missing` lists characters your fonts do not have.

@@ -107,6 +107,22 @@ class ReceiptImage extends ReceiptBlock {
   final int maxHeight;
 }
 
+/// A picture drawn with small letters, as wide as the paper allows. Made for
+/// photos: clear parts stay blank, so cut the background out first.
+class ReceiptTextPicture extends ReceiptBlock {
+  const ReceiptTextPicture(this.file, {this.letter = 1, this.maxHeight = 1600});
+
+  /// The bytes of a PNG, JPEG, WebP or GIF.
+  final Uint8List file;
+
+  /// 1 is the smallest letter and the clearest picture, 4 by 7 dots; 2 doubles
+  /// it, and so on up to 8. Not scaled to the paper.
+  final int letter;
+
+  /// The picture gets narrower to fit.
+  final int maxHeight;
+}
+
 /// A QR code with [module] dots to each square, less if it would not fit.
 class ReceiptQr extends ReceiptBlock {
   const ReceiptQr(this.text, {this.module = 6});
