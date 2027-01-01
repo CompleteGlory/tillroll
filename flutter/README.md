@@ -102,7 +102,7 @@ over the network from a Mac. See
 | `ReceiptRow` | A label and a value at opposite edges |
 | `ReceiptBox` | Text in a frame, such as an order number |
 | `ReceiptImage` | A logo: PNG, JPEG, WebP or GIF |
-| `ReceiptTextPicture` | A photo drawn with small letters |
+| `ReceiptTextPicture` | A photo as ASCII art, drawn with small letters |
 | `ReceiptQr` | A QR code |
 | `ReceiptRule`, `ReceiptGap` | A line across, or blank paper |
 
@@ -113,9 +113,9 @@ drawer plugged into the printer.
 Already have ESC/POS bytes? Skip the drawing and send them: they are not
 changed.
 
-### A photo in letters
+### Print a photo as ASCII art
 
-![A portrait printed on receipt paper, made of small letters](https://raw.githubusercontent.com/CompleteGlory/tillroll/main/docs/images/letters.jpg)
+![A photo of a person printed as ASCII art on a thermal receipt printer](https://raw.githubusercontent.com/CompleteGlory/tillroll/main/docs/images/letters.jpg)
 
 Printed on a Star TSP100III by an early version of this feature, from a photo with
 its background cut out.
@@ -123,7 +123,7 @@ its background cut out.
 ```dart
 final receipt = await Tillroll.render([ReceiptTextPicture(photo)]);
 
-// Or as plain characters, for a screen or a file
+// Or turn the image to ASCII text, for a screen or a file
 final text = await Tillroll.textPicture(photo, columns: 96);
 ```
 
