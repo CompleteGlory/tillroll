@@ -1,4 +1,4 @@
-## Unreleased
+## 0.1.5
 
 - Photos as ASCII art are clearer: faces stand out more, and a plain background
   is drawn lightly.
