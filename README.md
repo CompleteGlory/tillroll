@@ -3,10 +3,13 @@
 </p>
 
 <p align="center">
+  <a href="https://buymeacoffee.com/magdkamal"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="56"></a>
+</p>
+
+<p align="center">
   <a href="https://pub.dev/packages/tillroll"><img src="https://img.shields.io/pub/v/tillroll?color=0f5c46&label=pub.dev" alt="Version on pub.dev"></a>
   <a href="https://crates.io/crates/tillroll"><img src="https://img.shields.io/crates/v/tillroll?color=0f5c46&label=tillroll" alt="tillroll on crates.io"></a>
   <a href="https://crates.io/crates/tillroll-usb"><img src="https://img.shields.io/crates/v/tillroll-usb?color=0f5c46&label=tillroll-usb" alt="tillroll-usb on crates.io"></a>
-  <a href="https://buymeacoffee.com/magdkamal"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-0f5c46?logo=buymeacoffee&logoColor=white" alt="Buy me a coffee"></a>
 </p>
 
 Print receipts from Flutter and Rust over USB, network and Bluetooth. tillroll

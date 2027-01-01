@@ -3,10 +3,13 @@
 </p>
 
 <p align="center">
+  <a href="https://buymeacoffee.com/magdkamal"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="56"></a>
+</p>
+
+<p align="center">
   <a href="https://pub.dev/packages/tillroll"><img src="https://img.shields.io/pub/v/tillroll?color=0f5c46&label=pub.dev" alt="Version on pub.dev"></a>
   <a href="https://crates.io/crates/tillroll"><img src="https://img.shields.io/crates/v/tillroll?color=0f5c46&label=crates.io" alt="Version on crates.io"></a>
   <a href="#licence"><img src="https://img.shields.io/badge/licence-MIT%20or%20Apache%202.0-0f5c46" alt="Licence: MIT or Apache 2.0"></a>
-  <a href="https://buymeacoffee.com/magdkamal"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-0f5c46?logo=buymeacoffee&logoColor=white" alt="Buy me a coffee"></a>
 </p>
 
 Print to thermal receipt printers from Flutter over **USB, network and
