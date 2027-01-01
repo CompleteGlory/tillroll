@@ -106,6 +106,9 @@ Use `Paper.mm80()`, `Paper.mm58()` or any width in dots. `toRgba()` on the drawn
 receipt gives you a preview for the screen, and `openDrawerJob()` opens a cash
 drawer plugged into the printer.
 
+Already have ESC/POS bytes? Skip the drawing and send them: they are not
+changed.
+
 ### A photo in letters
 
 ![A portrait printed on receipt paper, made of small letters](https://raw.githubusercontent.com/CompleteGlory/tillroll/main/docs/images/letters.jpg)
@@ -124,9 +127,6 @@ final text = await Tillroll.textPicture(photo, columns: 96);
 subject, so cut it out first and pass a PNG: clear parts stay blank. tillroll
 does not remove backgrounds itself. Show the plain characters in a font whose
 letters are all one width.
-
-Already have ESC/POS bytes? Skip the drawing and send them: they are not
-changed.
 
 ## Where it prints
 
