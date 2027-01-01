@@ -1,3 +1,10 @@
+## 0.1.6
+
+- Fixed: on an iPhone (iOS), the first print to a network receipt printer could
+  fail with `unreachable` while the iPhone was still asking for local network
+  access. It now keeps trying for 30 seconds and prints once the person allows
+  it.
+
 ## 0.1.5
 
 - Photos as ASCII art are clearer: faces stand out more, and a plain background
