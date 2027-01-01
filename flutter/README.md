@@ -91,7 +91,7 @@ Why it happens, and how to fix it yourself:
 Both were sent from a Mac by the Rust crates this plugin is built on. The label
 printer's commands were written by hand: tillroll makes receipt jobs, not label
 jobs. The plugin itself has since printed an Arabic receipt on the same Star,
-over the network from a Mac. See
+over the network from a Mac, and a receipt over Wi-Fi from an iPhone. See
 [the printers tried](https://github.com/CompleteGlory/tillroll#printers-tried).
 
 ## What goes on a receipt
@@ -156,7 +156,11 @@ Bluetooth on iOS, macOS and Windows uses
 - **Android:** nothing to add. Call `requestUsbPermission` or
   `requestBluetoothPermission` before the first print.
 - **iOS:** add `NSBluetoothAlwaysUsageDescription` and
-  `NSLocalNetworkUsageDescription` to `Info.plist`.
+  `NSLocalNetworkUsageDescription` to `Info.plist`. The iPhone asks for local
+  network access at the first network print, and that print can fail with
+  `unreachable` while it asks. Nothing was sent, so let the person allow it and
+  try again. Access can be changed later in Settings, under Privacy & Security,
+  Local Network.
 - **macOS:** add `NSBluetoothAlwaysUsageDescription` to `Info.plist`. If your
   app is sandboxed, turn on the `com.apple.security.device.usb`,
   `com.apple.security.device.serial`, `com.apple.security.device.bluetooth` and

@@ -9,7 +9,7 @@
 - **Example app** (`flutter/example/`): run on a Mac, an iPhone simulator and an Android emulator. All three drew the Arabic receipt and sent identical bytes to a stand in network printer. `test_driver/app_test.dart` repeats this check.
 - **Ready made files**: released as `native-v0.1.3` and pinned in the plugin. With Rust hidden, the example ran on a Mac and built for Android and iPhone. On GitHub, the example runs and prints to a stand in printer on Windows and Linux (Intel and ARM).
 - **Real printers**: an Arabic receipt on a Star TSP100III over the network and an Arabic label on an Xprinter XP-246B over USB, both from a Mac with the Rust crates. The Flutter plugin (0.1.3, from pub.dev) has also printed an Arabic receipt on the Star, over the network from a Mac, and so has a photo as ASCII art.
-- **Not done**: a real printer test for every other platform and connection (AC-8), and a run on a real iPhone.
+- **Not done**: a real printer test for every other platform and connection (AC-8). On a real iPhone only network printing has been tried (iPhone 11, iOS 27): the first try failed with `unreachable`, most likely while the iPhone asked for local network access, and the second printed.
 
 ## Summary
 
