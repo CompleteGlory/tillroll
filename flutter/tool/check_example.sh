@@ -37,7 +37,7 @@ flutter build "$device" --release
 # The app must carry the file this plugin pins, not one built here. (A Mac app
 # signs its copy, so the file differs there.)
 if [ "$device" != macos ] && ! grep -q 'build_from_source: true' pubspec.yaml; then
-  carried=$(find build -type f -name '*tillroll_flutter*' -exec shasum -a 256 {} + | sed 's/^\\//' | cut -c1-64 | sort -u)
+  carried=$(find build -type f -name '*tillroll_flutter*' -exec sha256sum {} + | sed 's/^\\//' | cut -c1-64 | sort -u)
   for sum in $carried; do
     if grep -q "$sum" ../lib/src/hook/prebuilt_files.dart; then
       echo "the app carries the pinned file $sum"
