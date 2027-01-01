@@ -1,17 +1,16 @@
 # Runs the example on Windows and Linux with the ready made files, as an app
 # from pub.dev would use them, and prints a receipt to a stand-in printer. Also
 # runs the Rust tests there.
+#
+# Runs only when asked: put [run ci] in a pull request's description, or start
+# it by hand. Later commits to that pull request run it again until the text is
+# taken out. A push or a merge to main never runs it.
 name: Example
 
 on:
   workflow_dispatch:
   pull_request:
-  push:
-    branches: [main]
-    paths:
-      - flutter/**
-      - crates/**
-      - .github/workflows/example.yml
+    types: [opened, reopened, synchronize, edited]
 
 permissions:
   contents: read
@@ -20,7 +19,20 @@ env:
   FLUTTER_VERSION: 3.50.4
 
 jobs:
+  asked:
+    # An edit counts only when it is the one that adds the text.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (contains(github.event.pull_request.body, '[run ci]') &&
+      (github.event.action != 'edited' ||
+      (github.event.changes.body && !contains(github.event.changes.body.from, '[run ci]'))))
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "The checks were asked for."
+
   rust:
+    needs: asked
     strategy:
       fail-fast: false
       matrix:
@@ -34,6 +46,7 @@ jobs:
       - run: cargo test --workspace --all-features
 
   run:
+    needs: asked
     strategy:
       fail-fast: false
       matrix:

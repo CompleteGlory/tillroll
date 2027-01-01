@@ -51,6 +51,9 @@ cargo test --workspace --all-features
 cargo clippy --workspace --all-targets --all-features -- -D warnings
 ```
 
+The Windows and Linux checks on GitHub run only when asked: put `[run ci]` in a
+pull request's description, or start the **Example** workflow by hand.
+
 After a change to `flutter/rust/src/api.rs`, run this in `flutter` (the
 generator must be version 2.13.0):
 
