@@ -31,7 +31,7 @@ It can also print a photo, drawn with small letters:
 photo with its background cut out.</sup>
 
 See how in [Flutter](flutter#a-photo-in-letters) or
-[Rust](crates/tillroll#a-photo-in-letters). It comes with the next version.
+[Rust](crates/tillroll#a-photo-in-letters).
 
 **Early version.** Few real printers have been tried so far: see
 [the list](#printers-tried).

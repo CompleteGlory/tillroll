@@ -1,4 +1,4 @@
-## Unreleased
+## 0.1.4
 
 - Added: `ReceiptTextPicture` prints a photo drawn with small letters, and
   `Tillroll.textPicture` gives it as plain characters.
