@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.3
 
 - Photos as ASCII art are clearer: eyes, glasses and other fine lines are drawn
   darker, and a plain background is drawn lightly. A busy background and a
