@@ -51,6 +51,7 @@ const _english = [
 /// What the page shows and does.
 class PrintModel extends ChangeNotifier {
   bool arabic = true;
+  PrinterLanguage language = PrinterLanguage.escPos;
   ReceiptImageData? receipt;
   ui.Image? preview;
   List<UsbPrinter> usb = const [];
@@ -78,6 +79,12 @@ class PrintModel extends ChangeNotifier {
   Future<void> choose({required bool arabic}) {
     this.arabic = arabic;
     return draw();
+  }
+
+  /// The commands the printer understands.
+  void speak(PrinterLanguage language) {
+    this.language = language;
+    notifyListeners();
   }
 
   Future<void> findUsb() => _run('USB printers listed', () async {
@@ -111,7 +118,7 @@ class PrintModel extends ChangeNotifier {
 
   Future<void> _print(Future<void> Function(Uint8List job) send) =>
       _run('Sent to the printer', () async {
-        await send(await Tillroll.job(receipt!));
+        await send(await Tillroll.job(receipt!, language: language));
       });
 
   Future<void> _run(String done, Future<void> Function() work) async {
@@ -190,6 +197,28 @@ class _PrintPageState extends State<PrintPage> {
                     ),
                   ),
                   const Divider(height: 32),
+                  SegmentedButton<PrinterLanguage>(
+                    segments: const [
+                      ButtonSegment(
+                        value: PrinterLanguage.escPos,
+                        label: Text('ESC/POS'),
+                      ),
+                      ButtonSegment(
+                        value: PrinterLanguage.star,
+                        label: Text('Star', key: ValueKey('star')),
+                      ),
+                    ],
+                    selected: {_model.language},
+                    onSelectionChanged: ready
+                        ? (choice) => _model.speak(choice.first)
+                        : null,
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Most printers use ESC/POS. If nothing comes out, try the '
+                    'other one.',
+                  ),
+                  const SizedBox(height: 12),
                   TextField(
                     key: const ValueKey('host'),
                     controller: _host,
