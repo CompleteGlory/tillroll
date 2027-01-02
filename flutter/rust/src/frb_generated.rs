@@ -163,10 +163,12 @@ fn wire__crate__api__job_impl(
             let api_bytes = <Vec<u8>>::sse_decode(&mut deserializer);
             let api_star = <bool>::sse_decode(&mut deserializer);
             let api_cut = <bool>::sse_decode(&mut deserializer);
+            let api_trim = <bool>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, crate::api::Failure>((move || {
-                    let output_ok = crate::api::job(api_width, api_bytes, api_star, api_cut)?;
+                    let output_ok =
+                        crate::api::job(api_width, api_bytes, api_star, api_cut, api_trim)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }

@@ -70,6 +70,15 @@ With the wrong one, sending still succeeds and nothing prints: a printer does
 not say that it did not understand. `Ok` means the job was sent, not that it is
 on paper.
 
+## Smaller jobs for Bluetooth thermal printers
+
+`escpos_trimmed` and `star_trimmed` leave out the white to the right of the ink,
+so there is less to send to a slow Bluetooth receipt printer. The receipts we
+measured on 80 mm paper came out 31% to 40% smaller in ESC/POS.
+
+Try it on your printer first. It has not been tried on a real one yet, and some
+printers leave a gap after every image block, which this sends a few more of.
+
 ## Printers tried
 
 ![Photos of two real prints: an Arabic receipt with a QR code from a Star TSP100III, and an Arabic label from an Xprinter XP-246B](https://raw.githubusercontent.com/CompleteGlory/tillroll/main/docs/images/printed.jpg)

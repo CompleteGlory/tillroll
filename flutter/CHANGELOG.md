@@ -1,5 +1,8 @@
 ## Unreleased
 
+- Added: `Tillroll.job(receipt, trim: true)` makes a smaller print job for slow
+  Bluetooth receipt printers, by leaving out the white to the right of the ink.
+  It is off unless you ask for it: try it on your thermal printer first.
 - The example app can pick a photo, or take one with a phone's camera, and print
   it as ASCII art on a receipt printer.
 
