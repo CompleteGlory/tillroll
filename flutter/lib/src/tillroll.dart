@@ -73,16 +73,22 @@ abstract final class Tillroll {
 
   /// The bytes that print [image]. [cut] cuts the paper after it; a Star
   /// printer always cuts.
+  ///
+  /// [trim] leaves out the white to the right of the ink, so a slow Bluetooth
+  /// printer has less to receive. Try it on the printer first: some leave a gap
+  /// after every image block, and this sends a few more of them.
   static Future<Uint8List> job(
     ReceiptImageData image, {
     PrinterLanguage language = PrinterLanguage.escPos,
     bool cut = true,
+    bool trim = false,
   }) => callNative(
     () => native.job(
       width: image.width,
       bytes: image.bits,
       star: language == PrinterLanguage.star,
       cut: cut,
+      trim: trim,
     ),
   );
 

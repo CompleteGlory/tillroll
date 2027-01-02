@@ -73,6 +73,12 @@ await Tillroll.sendBluetooth(nearby.first.address, job);
 On Android, ask with `requestUsbPermission` or `requestBluetoothPermission`
 first. For Star printers, pass `language: PrinterLanguage.star` to `job`.
 
+If a Bluetooth receipt printer is slow, `Tillroll.job(receipt, trim: true)`
+leaves out the white to the right of the ink. The receipts we measured on 80 mm
+paper came out 31% to 40% smaller in ESC/POS. It has not been tried on a real
+printer yet, and some leave a gap after every image block, which this sends a few
+more of, so try it on yours first.
+
 ## Arabic that comes out right
 
 ![Left: Arabic letters apart and in the wrong order. Right: the same receipt drawn by tillroll, joined and in order](https://raw.githubusercontent.com/CompleteGlory/tillroll/main/docs/images/arabic.png)

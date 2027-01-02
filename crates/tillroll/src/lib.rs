@@ -31,7 +31,7 @@ mod render;
 mod text_art;
 
 pub use canvas::Bitmap;
-pub use command::{escpos, open_drawer, star, Language};
+pub use command::{escpos, escpos_trimmed, open_drawer, star, star_trimmed, Language};
 pub use fonts::{FontError, Fonts};
 pub use receipt::{Align, Block, Direction, Paper, TextStyle};
 pub use render::{render, RenderError, Rendered};

@@ -173,14 +173,21 @@ pub fn text_picture(file: Vec<u8>, columns: u16) -> Result<String, Failure> {
         .ok_or_else(|| failure("bad_receipt", "the image could not be read"))
 }
 
-/// The print job for a drawing.
-pub fn job(width: u32, bytes: Vec<u8>, star: bool, cut: bool) -> Result<Vec<u8>, Failure> {
+/// The print job for a drawing; `trim` leaves out the white on the right.
+pub fn job(
+    width: u32,
+    bytes: Vec<u8>,
+    star: bool,
+    cut: bool,
+    trim: bool,
+) -> Result<Vec<u8>, Failure> {
     let image = Bitmap::from_packed(width, bytes)
         .ok_or_else(|| failure("bad_receipt", "the image is not whole rows"))?;
-    Ok(if star {
-        tillroll::star(&image)
-    } else {
-        tillroll::escpos(&image, cut)
+    Ok(match (star, trim) {
+        (true, true) => tillroll::star_trimmed(&image),
+        (true, false) => tillroll::star(&image),
+        (false, true) => tillroll::escpos_trimmed(&image, cut),
+        (false, false) => tillroll::escpos(&image, cut),
     })
 }
 

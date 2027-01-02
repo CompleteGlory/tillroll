@@ -97,6 +97,7 @@ abstract class TillrollNativeApi extends BaseApi {
     required List<int> bytes,
     required bool star,
     required bool cut,
+    required bool trim,
   });
 
   Future<FontSet> crateApiLoadFonts({required List<Uint8List> files});
@@ -209,6 +210,7 @@ class TillrollNativeApiImpl extends TillrollNativeApiImplPlatform
     required List<int> bytes,
     required bool star,
     required bool cut,
+    required bool trim,
   }) {
     return handler.executeNormal(
       NormalTask(
@@ -218,6 +220,7 @@ class TillrollNativeApiImpl extends TillrollNativeApiImplPlatform
           sse_encode_list_prim_u_8_loose(bytes, serializer);
           sse_encode_bool(star, serializer);
           sse_encode_bool(cut, serializer);
+          sse_encode_bool(trim, serializer);
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
@@ -230,7 +233,7 @@ class TillrollNativeApiImpl extends TillrollNativeApiImplPlatform
           decodeErrorData: sse_decode_failure,
         ),
         constMeta: kCrateApiJobConstMeta,
-        argValues: [width, bytes, star, cut],
+        argValues: [width, bytes, star, cut, trim],
         apiImpl: this,
       ),
     );
@@ -238,7 +241,7 @@ class TillrollNativeApiImpl extends TillrollNativeApiImplPlatform
 
   TaskConstMeta get kCrateApiJobConstMeta => const TaskConstMeta(
     debugName: "job",
-    argNames: ["width", "bytes", "star", "cut"],
+    argNames: ["width", "bytes", "star", "cut", "trim"],
   );
 
   @override

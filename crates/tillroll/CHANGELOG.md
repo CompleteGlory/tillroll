@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Added: `escpos_trimmed` and `star_trimmed` make a smaller print job for slow
+  links such as Bluetooth, by leaving out the white to the right of the ink. Try
+  them on your thermal printer first. `escpos` and `star` send what they did.
+
 ## 0.1.3
 
 - Photos as ASCII art are clearer: eyes, glasses and other fine lines are drawn

@@ -58,17 +58,19 @@ Future<String> textPicture({required List<int> file, required int columns}) =>
       columns: columns,
     );
 
-/// The print job for a drawing.
+/// The print job for a drawing; `trim` leaves out the white on the right.
 Future<Uint8List> job({
   required int width,
   required List<int> bytes,
   required bool star,
   required bool cut,
+  required bool trim,
 }) => TillrollNative.instance.api.crateApiJob(
   width: width,
   bytes: bytes,
   star: star,
   cut: cut,
+  trim: trim,
 );
 
 Uint8List drawer({required bool star}) =>
